@@ -20,31 +20,23 @@ export function Reveal({ children, className = '', delay = 0, y = 22 }) {
   );
 }
 
-export function SectionHeader({ index, eyebrow, title, subtitle, align = 'left', dark = false }) {
+export function SectionHeader({ index, eyebrow, title, subtitle, align = 'left' }) {
   return (
     <Reveal className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-3xl'}`}>
       <div
-        className={`flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] mb-4 ${
+        className={`flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] mb-4 text-[#9AA082] ${
           align === 'center' ? 'justify-center' : ''
-        } ${dark ? 'text-[#A6A59E]' : 'text-[#777B64]'}`}
-      >
-        {index && <span className="font-medium">{index}</span>}
-        {index && <span className={`w-6 h-px ${dark ? 'bg-[#A6A59E]/40' : 'bg-[#777B64]/45'}`} />}
-        <span>{eyebrow}</span>
-      </div>
-      <h2
-        className={`font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.12] tracking-[-0.025em] ${
-          dark ? 'text-[#F4F3EE]' : 'text-[#222222]'
         }`}
       >
+        {index && <span className="font-medium">{index}</span>}
+        {index && <span className="w-6 h-px bg-[#9AA082]/45" />}
+        <span>{eyebrow}</span>
+      </div>
+      <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-light leading-[1.12] tracking-[-0.025em] text-[#F4F3EE]">
         {title}
       </h2>
       {subtitle && (
-        <p
-          className={`mt-4 text-base sm:text-[17px] leading-[1.7] ${
-            dark ? 'text-[#A6A59E]' : 'text-[#565650]'
-          }`}
-        >
+        <p className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#A6A59E]">
           {subtitle}
         </p>
       )}

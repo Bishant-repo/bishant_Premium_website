@@ -42,38 +42,38 @@ export default function HomePage() {
     lightboxState.index >= 0 ? lightboxState.items[lightboxState.index] : null;
 
   return (
-    <div className="bg-[#F7F6F2] text-[#222222]">
+    <div className="bg-[#101010] text-[#F4F3EE]">
       <SEOHead
         path="/"
         description="Personal portfolio of Bishant Prasad Bidari — technology professional, cloud & IT infrastructure practitioner, researcher, and founder based in Kathmandu, Nepal."
       />
 
-      {/* SECTION 01 — DARK CINEMATIC HERO */}
+      {/* SECTION 01 — DARK CINEMATIC MT. EVEREST & FLOWING CLOUD HERO */}
       <HeroSection />
 
       {/* SIGNATURE INTERACTIVE 3D EXPERIENCE */}
       <SculptureSection />
 
       {/* SECTION 02 — PERSONAL INTRODUCTION */}
-      <section className="bg-[#F7F6F2] border-b border-[#222222]/10">
+      <section className="bg-[#101010] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className="lg:col-span-6 space-y-7">
-              <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#777B64]">
+              <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#9AA082]">
                 <span>02</span>
-                <span className="w-6 h-px bg-[#777B64]/45" />
+                <span className="w-6 h-px bg-[#9AA082]/45" />
                 <span>Personal Introduction</span>
               </div>
 
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-normal leading-[1.1] tracking-[-0.025em] text-[#151515]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-light leading-[1.1] tracking-[-0.025em] text-[#F4F3EE]">
                 Curious by nature.
                 <br />
-                <span className="font-editorial italic font-normal text-[#565650]">
+                <span className="font-editorial italic font-normal text-[#C7C5BD]">
                   Driven by possibilities.
                 </span>
               </h2>
 
-              <div className="space-y-5 text-[16px] sm:text-[17px] text-[#4A4A44] leading-[1.8] max-w-xl">
+              <div className="space-y-5 text-[16px] sm:text-[17px] text-[#B8B6AE] leading-[1.8] max-w-xl">
                 <p>
                   I&apos;m a Business Information Management graduate with an interest in how
                   technology, people and processes come together to solve practical problems.
@@ -86,16 +86,16 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="pt-3 flex flex-wrap items-center gap-8 border-t border-[#222222]/10">
+              <div className="pt-4 flex flex-wrap items-center gap-8 border-t border-white/10">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#7A7972]">Education</p>
-                  <p className="text-sm text-[#222222] mt-1 font-medium">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E8D85]">Education</p>
+                  <p className="text-sm text-[#F4F3EE] mt-1 font-medium">
                     BIM · Thames International College (CGPA 3.60)
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#7A7972]">Base</p>
-                  <p className="text-sm text-[#222222] mt-1 font-medium">Kathmandu, Nepal</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#8E8D85]">Base</p>
+                  <p className="text-sm text-[#F4F3EE] mt-1 font-medium">Kathmandu, Nepal</p>
                 </div>
               </div>
 
@@ -103,17 +103,17 @@ export default function HomePage() {
                 <Link
                   to="/about"
                   id="home-cta-about"
-                  className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1"
+                  className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1"
                 >
                   <span>More About Me</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+                  <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-6">
               <div className="relative max-w-[520px] lg:ml-auto">
-                <div className="overflow-hidden bg-[#E9E7E1] border border-[#222222]/10">
+                <div className="overflow-hidden bg-[#181816] border border-white/10">
                   <img
                     src={siteConfig.portraits.editorial}
                     alt="Editorial portrait of Bishant Prasad Bidari"
@@ -121,7 +121,7 @@ export default function HomePage() {
                     className="w-full aspect-[4/5] object-cover hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
                 </div>
-                <div className="flex items-center justify-between pt-3.5 text-[11px] uppercase tracking-[0.18em] text-[#7A7972]">
+                <div className="flex items-center justify-between pt-3.5 text-[11px] uppercase tracking-[0.18em] text-[#8E8D85]">
                   <span>Bishant Prasad Bidari</span>
                   <span>Kathmandu, Nepal</span>
                 </div>
@@ -132,7 +132,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 03 — AREAS OF INTEREST */}
-      <section className="bg-[#EFECE5] border-b border-[#222222]/10">
+      <section className="bg-[#151515] border-b border-white/10 studio-grain">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
@@ -144,7 +144,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#222222]/12 border-y border-[#222222]/12">
+            <div className="lg:col-span-8 divide-y divide-white/10 border-y border-white/10">
               {siteConfig.areasOfInterest.map((area) => {
                 const isActive = activeInterest === area.id;
                 return (
@@ -152,33 +152,33 @@ export default function HomePage() {
                     key={area.id}
                     onMouseEnter={() => setActiveInterest(area.id)}
                     onClick={() => setActiveInterest(area.id)}
-                    className={`py-7 sm:py-8 px-2 sm:px-4 transition-colors duration-300 cursor-pointer ${
-                      isActive ? 'bg-[#F7F6F2]/75' : 'hover:bg-[#F7F6F2]/40'
+                    className={`py-7 sm:py-8 px-3 sm:px-5 transition-colors duration-300 cursor-pointer ${
+                      isActive ? 'bg-[#1D1D1A]' : 'hover:bg-white/[0.025]'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
                       <div className="flex items-baseline gap-5">
-                        <span className="text-xs font-medium tracking-[0.2em] text-[#777B64]">
+                        <span className="text-xs font-medium tracking-[0.2em] text-[#9AA082]">
                           {area.index}
                         </span>
-                        <h3 className="font-display text-xl sm:text-2xl font-normal text-[#151515]">
+                        <h3 className="font-display text-xl sm:text-2xl font-normal text-[#F4F3EE]">
                           {area.title}
                         </h3>
                       </div>
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#7A7972] pl-9 sm:pl-0">
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#8E8D85] pl-9 sm:pl-0">
                         {area.tags.slice(0, 2).join(' · ')}
                       </span>
                     </div>
 
                     <div className="pl-0 sm:pl-10 mt-3.5 space-y-4">
-                      <p className="text-[15px] text-[#52524C] leading-[1.75] max-w-2xl">
+                      <p className="text-[15px] text-[#B8B6AE] leading-[1.75] max-w-2xl">
                         {area.summary}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {area.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[11px] tracking-[0.06em] px-2.5 py-1 border border-[#222222]/12 text-[#4A4A44] bg-[#F7F6F2]"
+                            className="text-[11px] tracking-[0.06em] px-2.5 py-1 border border-white/12 text-[#D3D1C9] bg-[#141412]"
                           >
                             {tag}
                           </span>
@@ -194,7 +194,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 04 — SELECTED PROJECTS */}
-      <section className="bg-[#F7F6F2] border-b border-[#222222]/10">
+      <section className="bg-[#101010] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 lg:mb-20">
             <SectionHeader
@@ -206,10 +206,10 @@ export default function HomePage() {
             <Link
               to="/projects"
               id="home-cta-projects"
-              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1 shrink-0"
+              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1 shrink-0"
             >
               <span>Explore All Projects</span>
-              <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+              <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
             </Link>
           </div>
 
@@ -219,10 +219,9 @@ export default function HomePage() {
               const primaryLink = project.caseStudyPath || project.blogPath || project.experiencePath;
               return (
                 <Reveal key={project.id}>
-                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-t border-[#222222]/10 pt-10 lg:pt-14">
-                    {/* Large Visual Composition */}
+                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-t border-white/10 pt-10 lg:pt-14">
                     <div
-                      className={`lg:col-span-7 overflow-hidden bg-[#E9E7E1] border border-[#222222]/10 group ${
+                      className={`lg:col-span-7 overflow-hidden bg-[#181816] border border-white/10 group ${
                         reversed ? 'lg:order-2' : ''
                       }`}
                     >
@@ -234,30 +233,29 @@ export default function HomePage() {
                       />
                     </div>
 
-                    {/* Editorial Project Details */}
                     <div className={`lg:col-span-5 space-y-5 ${reversed ? 'lg:order-1' : ''}`}>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#777B64]">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#9AA082]">
                         <span>{project.category}</span>
                         <span>·</span>
                         <span>{project.status}</span>
                       </div>
 
                       <div>
-                        <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#151515] leading-tight">
+                        <h3 className="font-display text-2xl sm:text-3xl font-light text-[#F4F3EE] leading-tight">
                           {project.title}
                         </h3>
-                        <p className="font-editorial italic text-lg sm:text-xl text-[#565650] mt-1">
+                        <p className="font-editorial italic text-lg sm:text-xl text-[#C7C5BD] mt-1">
                           {project.subtitle}
                         </p>
                       </div>
 
-                      <p className="text-[15px] text-[#52524C] leading-[1.75]">
+                      <p className="text-[15px] text-[#B8B6AE] leading-[1.75]">
                         {project.shortDescription}
                       </p>
 
-                      <div className="text-xs text-[#6A6962] space-y-1 pt-1">
+                      <div className="text-xs text-[#9A9991] space-y-1 pt-1">
                         <p>
-                          <span className="uppercase tracking-[0.16em] text-[#222222] font-medium">
+                          <span className="uppercase tracking-[0.16em] text-[#F4F3EE] font-medium">
                             Role:{' '}
                           </span>
                           {project.role}
@@ -268,7 +266,7 @@ export default function HomePage() {
                         {project.technologies.slice(0, 5).map((tech) => (
                           <span
                             key={tech}
-                            className="text-[11px] px-2.5 py-1 bg-[#EFECE5] text-[#42423D] border border-[#222222]/8"
+                            className="text-[11px] px-2.5 py-1 bg-[#1A1A18] text-[#D3D1C9] border border-white/10"
                           >
                             {tech}
                           </span>
@@ -279,7 +277,7 @@ export default function HomePage() {
                         {primaryLink && (
                           <Link
                             to={primaryLink}
-                            className="editorial-link text-xs uppercase tracking-[0.18em] text-[#151515] font-medium pb-1"
+                            className="editorial-link text-xs uppercase tracking-[0.18em] text-[#F4F3EE] font-medium pb-1"
                           >
                             <span>
                               {project.caseStudyPath
@@ -288,7 +286,7 @@ export default function HomePage() {
                                   ? 'Read Walkthrough'
                                   : 'View Details'}
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#777B64]" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#9AA082]" />
                           </Link>
                         )}
                         {project.liveUrl && (
@@ -296,7 +294,7 @@ export default function HomePage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#565650] hover:text-[#151515] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#A6A59E] hover:text-[#F4F3EE] transition-colors"
                           >
                             <span>Visit Site</span>
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -307,7 +305,7 @@ export default function HomePage() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#565650] hover:text-[#151515] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#A6A59E] hover:text-[#F4F3EE] transition-colors"
                           >
                             <span>GitHub</span>
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -324,7 +322,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 05 — PROFESSIONAL JOURNEY */}
-      <section className="bg-[#EFECE5] border-b border-[#222222]/10">
+      <section className="bg-[#151515] border-b border-white/10 studio-grain">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeader
@@ -336,14 +334,14 @@ export default function HomePage() {
             <Link
               to="/experience"
               id="home-cta-experience"
-              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1 shrink-0"
+              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1 shrink-0"
             >
               <span>View Full Experience</span>
-              <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+              <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
             </Link>
           </div>
 
-          <div className="divide-y divide-[#222222]/12 border-y border-[#222222]/12">
+          <div className="divide-y divide-white/10 border-y border-white/10">
             {homepageExperience.map((item) => {
               const isOpen = expandedExp === item.id;
               return (
@@ -352,36 +350,36 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setExpandedExp(isOpen ? null : item.id)}
                     aria-expanded={isOpen}
-                    className="w-full text-left py-7 px-2 sm:px-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline cursor-pointer hover:bg-[#F7F6F2]/55 transition-colors"
+                    className="w-full text-left py-7 px-3 sm:px-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline cursor-pointer hover:bg-white/[0.03] transition-colors"
                   >
-                    <div className="md:col-span-3 flex items-center gap-2.5 text-xs uppercase tracking-[0.16em] text-[#6E6D66]">
+                    <div className="md:col-span-3 flex items-center gap-2.5 text-xs uppercase tracking-[0.16em] text-[#9A9991]">
                       <span>{item.period}</span>
                     </div>
 
                     <div className="md:col-span-5">
-                      <h3 className="font-display text-lg sm:text-xl font-medium text-[#151515]">
+                      <h3 className="font-display text-lg sm:text-xl font-normal text-[#F4F3EE]">
                         {item.role}
                       </h3>
-                      <p className="text-sm text-[#565650] mt-0.5">{item.organization}</p>
+                      <p className="text-sm text-[#A6A59E] mt-0.5">{item.organization}</p>
                     </div>
 
                     <div className="md:col-span-3 flex items-center gap-2">
                       <span
                         className={`text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border ${
                           item.status === 'Ongoing' || item.status === 'Active'
-                            ? 'border-[#777B64] text-[#5C604C] bg-[#777B64]/10'
-                            : 'border-[#222222]/15 text-[#565650]'
+                            ? 'border-[#9AA082]/60 text-[#D5D8C7] bg-[#777B64]/18'
+                            : 'border-white/15 text-[#A6A59E]'
                         }`}
                       >
                         {item.status}
                       </span>
-                      <span className="text-xs text-[#7A7972]">{item.type}</span>
+                      <span className="text-xs text-[#8E8D85]">{item.type}</span>
                     </div>
 
                     <div className="md:col-span-1 flex md:justify-end">
                       <ChevronDown
-                        className={`w-4 h-4 text-[#565650] transition-transform duration-300 ${
-                          isOpen ? 'rotate-180 text-[#151515]' : ''
+                        className={`w-4 h-4 text-[#A6A59E] transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 text-[#F4F3EE]' : ''
                         }`}
                       />
                     </div>
@@ -396,16 +394,16 @@ export default function HomePage() {
                         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-8 px-2 sm:px-4 md:grid md:grid-cols-12 md:gap-6">
+                        <div className="pb-8 px-3 sm:px-5 md:grid md:grid-cols-12 md:gap-6">
                           <div className="hidden md:block md:col-span-3" />
                           <div className="md:col-span-9 space-y-4">
-                            <p className="text-[15px] text-[#3F3F3A] leading-relaxed max-w-3xl">
+                            <p className="text-[15px] text-[#D3D1C9] leading-relaxed max-w-3xl">
                               {item.summary}
                             </p>
-                            <ul className="space-y-2 text-sm text-[#565650] leading-relaxed max-w-3xl">
+                            <ul className="space-y-2 text-sm text-[#A6A59E] leading-relaxed max-w-3xl">
                               {item.highlights.map((bullet) => (
                                 <li key={bullet} className="flex items-start gap-3">
-                                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#777B64] shrink-0" />
+                                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#9AA082] shrink-0" />
                                   <span>{bullet}</span>
                                 </li>
                               ))}
@@ -414,7 +412,7 @@ export default function HomePage() {
                               {item.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="text-[11px] px-2.5 py-1 bg-[#F7F6F2] border border-[#222222]/10 text-[#4A4A44]"
+                                  className="text-[11px] px-2.5 py-1 bg-[#1B1B19] border border-white/10 text-[#C7C5BD]"
                                 >
                                   {tag}
                                 </span>
@@ -424,7 +422,7 @@ export default function HomePage() {
                                   href={item.link}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#151515] underline underline-offset-4 ml-2"
+                                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#F4F3EE] underline underline-offset-4 ml-2"
                                 >
                                   {item.linkLabel}
                                   <ExternalLink className="w-3 h-3" />
@@ -444,7 +442,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 06 — RESEARCH & PUBLICATIONS */}
-      <section className="bg-[#151515] text-[#F4F3EE] border-b border-white/10">
+      <section className="bg-[#101010] text-[#F4F3EE] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <Reveal className="lg:col-span-7 space-y-7">
@@ -452,11 +450,10 @@ export default function HomePage() {
                 index="06"
                 eyebrow="Research & Publications"
                 title={researchPaper.shortTitle}
-                dark
               />
 
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="uppercase tracking-[0.18em] px-3 py-1.5 border border-[#9A9E86]/45 text-[#D5D8C7]">
+                <span className="uppercase tracking-[0.18em] px-3 py-1.5 border border-[#9AA082]/45 text-[#D5D8C7]">
                   {researchPaper.statusBadge}
                 </span>
                 <span className="text-[#A6A59E]">
@@ -472,16 +469,15 @@ export default function HomePage() {
                 {researchPaper.abstract}
               </p>
 
-              {/* Empirical Dimension Summary */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
                 {researchPaper.dimensions.map((d) => (
                   <div
                     key={d.name}
-                    className="border border-white/12 bg-white/[0.02] p-4 space-y-1.5"
+                    className="border border-white/12 bg-[#161614] p-4 space-y-1.5"
                   >
                     <p className="font-display text-2xl sm:text-3xl font-light text-[#F4F3EE]">
                       {d.mean.toFixed(2)}
-                      <span className="text-xs text-[#8E927B] ml-1">/ 5</span>
+                      <span className="text-xs text-[#9AA082] ml-1">/ 5</span>
                     </p>
                     <p className="text-[11px] text-[#A6A59E] leading-snug">
                       {d.name.split(' (')[0]}
@@ -494,7 +490,7 @@ export default function HomePage() {
                 <Link
                   to="/research"
                   id="home-cta-research"
-                  className="inline-flex items-center gap-2.5 bg-[#F7F6F2] text-[#151515] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E9E7E1] transition-colors"
+                  className="inline-flex items-center gap-2.5 bg-[#F4F3EE] text-[#101010] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E5E3DA] transition-colors"
                 >
                   <span>Explore Research</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -512,7 +508,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-5 space-y-6">
-              <div className="border border-white/12 bg-[#1D1D1B] p-3">
+              <div className="border border-white/12 bg-[#181816] p-3">
                 <img
                   src={researchPaper.images.presentation}
                   alt="Bishant Prasad Bidari presenting GreenTrack research"
@@ -524,8 +520,8 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="border border-white/12 bg-[#1B1B19] p-6 space-y-3">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A9E86]">
+              <div className="border border-white/12 bg-[#161614] p-6 space-y-3">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#9AA082]">
                   Key Empirical Finding
                 </p>
                 <p className="text-sm text-[#D3D1C9] leading-relaxed">
@@ -542,7 +538,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 07 — ACHIEVEMENTS, LEADERSHIP & ATHLETICS */}
-      <section className="bg-[#F7F6F2] border-b border-[#222222]/10">
+      <section className="bg-[#151515] border-b border-white/10 studio-grain">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeader
@@ -554,10 +550,10 @@ export default function HomePage() {
             <Link
               to="/achievements"
               id="home-cta-achievements"
-              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1 shrink-0"
+              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1 shrink-0"
             >
               <span>Full Visual Archive</span>
-              <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+              <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
             </Link>
           </div>
 
@@ -565,70 +561,70 @@ export default function HomePage() {
             {homepageAchievements.map((item, idx) => {
               const count = item.gallery ? item.gallery.length : 1;
               return (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (item.gallery && item.gallery.length > 0) {
-                      openLightbox(
-                        item.gallery.map((g) => ({
-                          title: g.title,
-                          subtitle: item.organization,
-                          category: item.category,
-                          date: g.date || item.date,
-                          image: g.image,
-                          description: g.description || item.description,
-                        })),
-                        0
-                      );
-                    } else {
-                      openLightbox(
-                        homepageAchievements.map((a) => ({
-                          title: a.title,
-                          subtitle: a.organization,
-                          category: a.category,
-                          date: a.date,
-                          image: a.image,
-                          description: a.description,
-                        })),
-                        idx
-                      );
-                    }
-                  }}
-                  className="group w-full text-left bg-[#FCFBF8] border border-[#222222]/10 overflow-hidden hover:border-[#777B64]/60 transition-all duration-300 cursor-pointer flex flex-col h-full"
-                >
-                  <div className="relative overflow-hidden bg-[#E9E7E1] aspect-[4/3]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                    />
-                    {count > 1 && (
-                      <span className="absolute bottom-3 left-3 bg-[#151515]/85 text-[#F4F3EE] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
-                        {count} Certificates &amp; Photos
+                <Reveal key={item.id} delay={idx * 0.05}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (item.gallery && item.gallery.length > 0) {
+                        openLightbox(
+                          item.gallery.map((g) => ({
+                            title: g.title,
+                            subtitle: item.organization,
+                            category: item.category,
+                            date: g.date || item.date,
+                            image: g.image,
+                            description: g.description || item.description,
+                          })),
+                          0
+                        );
+                      } else {
+                        openLightbox(
+                          homepageAchievements.map((a) => ({
+                            title: a.title,
+                            subtitle: a.organization,
+                            category: a.category,
+                            date: a.date,
+                            image: a.image,
+                            description: a.description,
+                          })),
+                          idx
+                        );
+                      }
+                    }}
+                    className="group w-full text-left bg-[#1A1A18] border border-white/10 overflow-hidden hover:border-[#9AA082]/55 transition-all duration-300 cursor-pointer flex flex-col h-full"
+                  >
+                    <div className="relative overflow-hidden bg-[#121210] aspect-[4/3]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                      />
+                      {count > 1 && (
+                        <span className="absolute bottom-3 left-3 bg-[#101010]/88 text-[#F4F3EE] border border-white/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
+                          {count} Certificates &amp; Photos
+                        </span>
+                      )}
+                      <span className="absolute top-3 right-3 w-8 h-8 bg-[#101010]/80 text-[#F4F3EE] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Plus className="w-4 h-4" />
                       </span>
-                    )}
-                    <span className="absolute top-3 right-3 w-8 h-8 bg-[#151515]/75 text-[#F4F3EE] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Plus className="w-4 h-4" />
-                    </span>
-                  </div>
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-2">
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777B64]">
-                        {item.category} · {item.date}
-                      </p>
-                      <h3 className="font-display text-lg font-medium text-[#151515] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-[#6A6962]">{item.organization}</p>
                     </div>
-                    <p className="text-sm text-[#565650] leading-relaxed line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-                </button>
-              </Reveal>
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
+                      <div className="space-y-2">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#9AA082]">
+                          {item.category} · {item.date}
+                        </p>
+                        <h3 className="font-display text-lg font-normal text-[#F4F3EE] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-[#8E8D85]">{item.organization}</p>
+                      </div>
+                      <p className="text-sm text-[#B8B6AE] leading-relaxed line-clamp-2">
+                        {item.description}
+                      </p>
+                    </div>
+                  </button>
+                </Reveal>
               );
             })}
           </div>
@@ -636,7 +632,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 08 — CERTIFICATIONS & PROFESSIONAL DEVELOPMENT */}
-      <section className="bg-[#EFECE5] border-b border-[#222222]/10">
+      <section className="bg-[#101010] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeader
@@ -648,10 +644,10 @@ export default function HomePage() {
             <Link
               to="/certifications"
               id="home-cta-certifications"
-              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1 shrink-0"
+              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1 shrink-0"
             >
               <span>All Certifications</span>
-              <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+              <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
             </Link>
           </div>
 
@@ -661,7 +657,7 @@ export default function HomePage() {
               const previewIdx = previewableCerts.findIndex((c) => c.id === cert.id);
               return (
                 <Reveal key={cert.id} delay={idx * 0.04}>
-                  <div className="bg-[#F7F6F2] border border-[#222222]/10 p-5 sm:p-6 flex flex-col justify-between h-full space-y-5">
+                  <div className="bg-[#181816] border border-white/10 p-5 sm:p-6 flex flex-col justify-between h-full space-y-5 hover:border-[#9AA082]/40 transition-colors">
                     <div className="space-y-4">
                       {cert.image ? (
                         <button
@@ -680,46 +676,46 @@ export default function HomePage() {
                               previewIdx
                             )
                           }
-                          className="group relative block w-full overflow-hidden bg-[#E9E7E1] border border-[#222222]/10 aspect-[16/11] cursor-pointer"
+                          className="group relative block w-full overflow-hidden bg-[#111110] border border-white/10 aspect-[16/11] cursor-pointer p-2"
                         >
                           <img
                             src={cert.image}
                             alt={cert.title}
                             loading="lazy"
-                            className="w-full h-full object-contain bg-white p-2 group-hover:scale-[1.03] transition-transform duration-500"
+                            className="w-full h-full object-contain bg-[#F7F6F2] p-1.5 group-hover:scale-[1.03] transition-transform duration-500"
                           />
                         </button>
                       ) : (
-                        <div className="aspect-[16/11] bg-[#E9E7E1] border border-dashed border-[#222222]/20 p-6 flex flex-col justify-between">
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-[#777B64]">
+                        <div className="aspect-[16/11] bg-[#131312] border border-dashed border-white/18 p-6 flex flex-col justify-between">
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-[#9AA082]">
                             {cert.status === 'In Preparation'
                               ? 'Ongoing Preparation'
                               : 'Verified Credential'}
                           </span>
-                          <p className="font-editorial italic text-xl text-[#222222]">
+                          <p className="font-editorial italic text-xl text-[#F4F3EE]">
                             {cert.shortTitle}
                           </p>
-                          <span className="text-xs text-[#6A6962]">{cert.issuer}</span>
+                          <span className="text-xs text-[#8E8D85]">{cert.issuer}</span>
                         </div>
                       )}
 
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em]">
-                          <span className="text-[#777B64]">{cert.category}</span>
+                          <span className="text-[#9AA082]">{cert.category}</span>
                           <span
                             className={
                               cert.status === 'In Preparation'
-                                ? 'px-2 py-0.5 border border-[#777B64] text-[#5C604C]'
-                                : 'text-[#6A6962]'
+                                ? 'px-2 py-0.5 border border-[#9AA082]/60 text-[#D5D8C7]'
+                                : 'text-[#8E8D85]'
                             }
                           >
                             {cert.date}
                           </span>
                         </div>
-                        <h3 className="font-display text-base sm:text-[17px] font-medium text-[#151515] leading-snug">
+                        <h3 className="font-display text-base sm:text-[17px] font-normal text-[#F4F3EE] leading-snug">
                           {cert.title}
                         </h3>
-                        <p className="text-xs text-[#6A6962]">{cert.issuer}</p>
+                        <p className="text-xs text-[#8E8D85]">{cert.issuer}</p>
                       </div>
                     </div>
 
@@ -728,7 +724,7 @@ export default function HomePage() {
                         href={cert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#222222] hover:text-[#777B64] transition-colors pt-2 border-t border-[#222222]/10"
+                        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#D3D1C9] hover:text-[#9AA082] transition-colors pt-2 border-t border-white/10"
                       >
                         <span>Verify on Coursera</span>
                         <ExternalLink className="w-3 h-3" />
@@ -743,7 +739,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 09 — BLOG & INSIGHTS */}
-      <section className="bg-[#F7F6F2] border-b border-[#222222]/10">
+      <section className="bg-[#151515] border-b border-white/10 studio-grain">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeader
@@ -755,10 +751,10 @@ export default function HomePage() {
             <Link
               to="/blog"
               id="home-cta-blog"
-              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#151515] font-medium pb-1 shrink-0"
+              className="editorial-link text-xs uppercase tracking-[0.2em] text-[#F4F3EE] font-medium pb-1 shrink-0"
             >
               <span>View All Articles</span>
-              <ArrowUpRight className="w-4 h-4 text-[#777B64]" />
+              <ArrowUpRight className="w-4 h-4 text-[#9AA082]" />
             </Link>
           </div>
 
@@ -766,9 +762,9 @@ export default function HomePage() {
             <Reveal key={article.slug}>
               <Link
                 to={`/blog/${article.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#FCFBF8] border border-[#222222]/10 p-5 sm:p-8 hover:border-[#777B64]/60 transition-colors"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#1A1A18] border border-white/10 p-5 sm:p-8 hover:border-[#9AA082]/55 transition-colors"
               >
-                <div className="lg:col-span-6 overflow-hidden bg-[#E9E7E1] border border-[#222222]/10">
+                <div className="lg:col-span-6 overflow-hidden bg-[#111110] border border-white/10">
                   <img
                     src={article.coverImage}
                     alt={article.title}
@@ -777,23 +773,23 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="lg:col-span-6 space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#777B64]">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#9AA082]">
                     <span>{article.category}</span>
                     <span>·</span>
                     <span>{article.publishedDate}</span>
                     <span>·</span>
                     <span>{article.readingTime}</span>
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#151515] group-hover:text-[#5C604C] transition-colors leading-snug">
+                  <h3 className="font-display text-2xl sm:text-3xl font-light text-[#F4F3EE] group-hover:text-[#D5D8C7] transition-colors leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-[15px] text-[#52524C] leading-[1.75]">
+                  <p className="text-[15px] text-[#B8B6AE] leading-[1.75]">
                     {article.shortDescription}
                   </p>
                   <div className="pt-2">
-                    <span className="editorial-link text-xs uppercase tracking-[0.18em] text-[#151515] font-medium pb-1">
+                    <span className="editorial-link text-xs uppercase tracking-[0.18em] text-[#F4F3EE] font-medium pb-1">
                       <span>Read Full Article</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#777B64]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#9AA082]" />
                     </span>
                   </div>
                 </div>
@@ -804,17 +800,17 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 10 — LET'S WORK TOGETHER */}
-      <section className="bg-[#151515] text-[#F4F3EE] border-b border-white/10">
+      <section className="bg-[#101010] text-[#F4F3EE] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <Reveal className="max-w-3xl space-y-5 mb-14 lg:mb-16">
-            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#9A9E86]">
+            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#9AA082]">
               <span>10</span>
-              <span className="w-6 h-px bg-[#9A9E86]/45" />
+              <span className="w-6 h-px bg-[#9AA082]/45" />
               <span>Let&apos;s Work Together</span>
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.08]">
               Good ideas deserve{' '}
-              <span className="font-editorial italic font-normal text-[#E9E7E1]">to be built.</span>
+              <span className="font-editorial italic font-normal text-[#C7C5BD]">to be built.</span>
             </h2>
             <p className="text-base sm:text-lg text-[#B8B6AE] leading-relaxed max-w-2xl">
               Have a project, an opportunity, a research idea, or something interesting to explore?
@@ -826,9 +822,9 @@ export default function HomePage() {
             {siteConfig.collaborationCategories.map((cat) => (
               <div
                 key={cat.index}
-                className="bg-[#151515] p-7 sm:p-8 space-y-4 hover:bg-[#1C1C1A] transition-colors"
+                className="bg-[#141413] p-7 sm:p-8 space-y-4 hover:bg-[#1B1B19] transition-colors"
               >
-                <span className="text-[11px] tracking-[0.22em] text-[#9A9E86]">{cat.index}</span>
+                <span className="text-[11px] tracking-[0.22em] text-[#9AA082]">{cat.index}</span>
                 <h3 className="font-display text-lg font-normal text-[#F4F3EE]">{cat.title}</h3>
                 <p className="text-sm text-[#A6A59E] leading-relaxed">{cat.description}</p>
               </div>
@@ -839,7 +835,7 @@ export default function HomePage() {
             <a
               href="#contact-section"
               id="home-cta-conversation"
-              className="inline-flex items-center gap-2.5 bg-[#F7F6F2] text-[#151515] px-7 py-4 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E9E7E1] transition-colors"
+              className="inline-flex items-center gap-2.5 bg-[#F4F3EE] text-[#101010] px-7 py-4 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E5E3DA] transition-colors"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -857,7 +853,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 11 — CONTACT */}
-      <section id="contact-section" className="bg-[#F7F6F2]">
+      <section id="contact-section" className="bg-[#151515] studio-grain">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <Reveal className="lg:col-span-5 space-y-8">
@@ -868,14 +864,14 @@ export default function HomePage() {
                 subtitle="Always glad to connect regarding cloud & infrastructure roles, applied research, or collaborative digital projects."
               />
 
-              <div className="space-y-4 pt-2 border-t border-[#222222]/10 text-sm">
+              <div className="space-y-4 pt-2 border-t border-white/10 text-sm">
                 <div className="flex items-start gap-3.5 pt-3">
-                  <Mail className="w-4 h-4 text-[#777B64] mt-0.5 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#9AA082] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#7A7972]">Email</p>
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#8E8D85]">Email</p>
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="text-[#151515] hover:text-[#777B64] transition-colors font-medium"
+                      className="text-[#F4F3EE] hover:text-[#9AA082] transition-colors font-medium"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -883,10 +879,10 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-4 h-4 text-[#777B64] mt-0.5 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#9AA082] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#7A7972]">Location</p>
-                    <p className="text-[#151515] font-medium">{siteConfig.contact.location}</p>
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#8E8D85]">Location</p>
+                    <p className="text-[#F4F3EE] font-medium">{siteConfig.contact.location}</p>
                   </div>
                 </div>
 
@@ -895,19 +891,19 @@ export default function HomePage() {
                     href={siteConfig.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link text-xs uppercase tracking-[0.18em] text-[#151515] font-medium pb-1"
+                    className="editorial-link text-xs uppercase tracking-[0.18em] text-[#F4F3EE] font-medium pb-1"
                   >
                     <span>LinkedIn</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#777B64]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#9AA082]" />
                   </a>
                   <a
                     href={siteConfig.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link text-xs uppercase tracking-[0.18em] text-[#151515] font-medium pb-1"
+                    className="editorial-link text-xs uppercase tracking-[0.18em] text-[#F4F3EE] font-medium pb-1"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#777B64]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#9AA082]" />
                   </a>
                 </div>
               </div>
@@ -920,7 +916,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Accessible Image Lightbox */}
       <Lightbox
         item={currentLightboxItem}
         currentIndex={lightboxState.index}

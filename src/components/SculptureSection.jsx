@@ -23,11 +23,11 @@ class CanvasErrorBoundary extends Component {
 
 function ArchitecturalStaticFallback({ activeIndex, onSelect }) {
   const nodes = [
-    { cx: 200, cy: 84, r: 30, fill: '#2B2C2A', stroke: '#222222', label: '01' },
-    { cx: 112, cy: 174, r: 28, fill: '#DDD8CE', stroke: '#777B64', label: '02' },
+    { cx: 200, cy: 84, r: 30, fill: '#2B2C2A', stroke: '#A6A59E', label: '01' },
+    { cx: 112, cy: 174, r: 28, fill: '#DDD8CE', stroke: '#9AA082', label: '02' },
     { cx: 200, cy: 196, r: 42, fill: 'none', stroke: '#C8C3B5', label: '03' },
-    { cx: 292, cy: 168, r: 26, fill: '#57564F', stroke: '#222222', label: '04' },
-    { cx: 222, cy: 288, r: 26, fill: '#777B64', stroke: '#565A48', label: '05' },
+    { cx: 292, cy: 168, r: 26, fill: '#57564F', stroke: '#D8D6CE', label: '04' },
+    { cx: 222, cy: 288, r: 26, fill: '#777B64', stroke: '#D5D8C7', label: '05' },
   ];
 
   return (
@@ -38,14 +38,14 @@ function ArchitecturalStaticFallback({ activeIndex, onSelect }) {
         role="img"
         aria-label="Interactive architectural diagram of Bishant's five professional dimensions"
       >
-        <line x1="200" y1="44" x2="200" y2="324" stroke="#222222" strokeOpacity="0.16" strokeWidth="1" />
+        <line x1="200" y1="44" x2="200" y2="324" stroke="#F4F3EE" strokeOpacity="0.16" strokeWidth="1" />
         <ellipse
           cx="200"
           cy="196"
           rx="124"
           ry="44"
           fill="none"
-          stroke="#222222"
+          stroke="#F4F3EE"
           strokeOpacity="0.14"
           strokeWidth="1"
         />
@@ -62,16 +62,16 @@ function ArchitecturalStaticFallback({ activeIndex, onSelect }) {
                 cy={node.cy}
                 r={active ? node.r + 5 : node.r}
                 fill={node.fill}
-                stroke={active ? '#151515' : node.stroke}
+                stroke={active ? '#F4F3EE' : node.stroke}
                 strokeWidth={active ? 2 : 1.2}
-                opacity={active ? 1 : 0.78}
+                opacity={active ? 1 : 0.8}
               />
               <text
                 x={node.cx}
                 y={node.cy + 4}
                 textAnchor="middle"
                 fontSize="11"
-                fill={idx === 1 || idx === 2 ? '#222222' : '#F7F6F2'}
+                fill={idx === 1 ? '#151515' : '#F4F3EE'}
                 fontFamily="Manrope, sans-serif"
                 letterSpacing="0.12em"
               >
@@ -109,31 +109,30 @@ export default function SculptureSection() {
   }, []);
 
   const canRender3D = desktopWebGL && !prefersReduced;
-
   const activeDim = siteConfig.sculptureDimensions[activeIndex];
 
   return (
     <section
       id="journey-start"
       aria-label="Interactive Dimensional Sculpture"
-      className="relative bg-[#F7F6F2] text-[#222222] border-b border-[#222222]/10 paper-texture"
+      className="relative bg-[#151515] text-[#F4F3EE] border-y border-white/10 studio-grain"
     >
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#777B64] mb-4">
+            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#9AA082] mb-4">
               <span>Interactive Digital Form</span>
-              <span className="w-6 h-px bg-[#777B64]/45" />
+              <span className="w-6 h-px bg-[#9AA082]/45" />
               <span>Five Dimensions</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-normal leading-[1.12] tracking-[-0.025em]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-light leading-[1.12] tracking-[-0.025em] text-[#F4F3EE]">
               A multidisciplinary practice,{' '}
-              <span className="font-editorial italic font-normal text-[#565650]">
+              <span className="font-editorial italic font-normal text-[#C7C5BD]">
                 held in balance.
               </span>
             </h2>
           </div>
-          <p className="text-sm text-[#565650] max-w-sm leading-relaxed">
+          <p className="text-sm text-[#A6A59E] max-w-sm leading-relaxed">
             {canRender3D
               ? 'Move across or select any form in the sculpture—or choose a dimension below—to explore each facet of my work.'
               : 'Select any dimension below to explore how technology, infrastructure, management, entrepreneurship, and research connect.'}
@@ -141,16 +140,24 @@ export default function SculptureSection() {
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Interactive 3D Sculpture Stage */}
-          <div className="lg:col-span-6 relative bg-[#EAE8E1] border border-[#222222]/10 h-[360px] sm:h-[440px] lg:h-[520px] overflow-hidden">
-            {/* Subtle corner gallery plaque */}
-            <div className="absolute top-4 left-4 z-10 pointer-events-none bg-[#EAE8E1]/88 backdrop-blur-xs px-3 py-1.5 border border-[#222222]/8">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#4E4D47]">
+          {/* Interactive 3D Sculpture Stage on Dark Obsidian Plinth */}
+          <div className="lg:col-span-6 relative bg-[#101010] border border-white/10 h-[360px] sm:h-[440px] lg:h-[520px] overflow-hidden">
+            {/* Subtle overhead gallery glow */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 55% at 50% 42%, rgba(233,231,225,0.08) 0%, rgba(16,16,16,0.4) 60%, transparent 100%)',
+              }}
+            />
+            <div className="absolute top-4 left-4 z-10 pointer-events-none bg-[#151515]/88 backdrop-blur-xs px-3 py-1.5 border border-white/10">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#C7C5BD]">
                 Form {activeDim.index} · {activeDim.material}
               </p>
             </div>
             <div className="absolute bottom-4 right-5 z-10 pointer-events-none">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A7972]">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#8E8D85]">
                 {canRender3D ? 'Click elements · Pointer responsive' : 'Interactive Architectural View'}
               </p>
             </div>
@@ -182,8 +189,11 @@ export default function SculptureSection() {
 
           {/* Editorial Index & Active Dimension Context */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
-            {/* Selectable Dimension Index */}
-            <div role="tablist" aria-label="Professional Dimensions" className="divide-y divide-[#222222]/10 border-y border-[#222222]/10">
+            <div
+              role="tablist"
+              aria-label="Professional Dimensions"
+              className="divide-y divide-white/10 border-y border-white/10"
+            >
               {siteConfig.sculptureDimensions.map((dim, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -195,13 +205,13 @@ export default function SculptureSection() {
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
                     className={`w-full text-left py-4 px-2 flex items-center justify-between gap-4 transition-colors duration-300 cursor-pointer group ${
-                      isActive ? 'text-[#151515]' : 'text-[#6A6962] hover:text-[#222222]'
+                      isActive ? 'text-[#F4F3EE]' : 'text-[#8E8D85] hover:text-[#D5D2C7]'
                     }`}
                   >
                     <div className="flex items-baseline gap-4">
                       <span
                         className={`text-[11px] tracking-[0.2em] font-medium transition-colors ${
-                          isActive ? 'text-[#777B64]' : 'text-[#96958D]'
+                          isActive ? 'text-[#9AA082]' : 'text-[#6A6962]'
                         }`}
                       >
                         {dim.index}
@@ -212,7 +222,7 @@ export default function SculptureSection() {
                     </div>
                     <span
                       className={`text-[11px] uppercase tracking-[0.18em] transition-opacity ${
-                        isActive ? 'opacity-100 text-[#777B64]' : 'opacity-0 group-hover:opacity-60'
+                        isActive ? 'opacity-100 text-[#9AA082]' : 'opacity-0 group-hover:opacity-60'
                       }`}
                     >
                       {dim.material}
@@ -222,7 +232,6 @@ export default function SculptureSection() {
               })}
             </div>
 
-            {/* Active Dimension Narrative Card */}
             <div className="min-h-[175px]">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -233,19 +242,19 @@ export default function SculptureSection() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-4"
                 >
-                  <h3 className="font-display text-xl sm:text-2xl font-normal text-[#151515] leading-snug">
+                  <h3 className="font-display text-xl sm:text-2xl font-light text-[#F4F3EE] leading-snug">
                     {activeDim.headline}
                   </h3>
-                  <p className="text-[15px] sm:text-base text-[#565650] leading-[1.75]">
+                  <p className="text-[15px] sm:text-base text-[#B8B6AE] leading-[1.75]">
                     {activeDim.description}
                   </p>
                   <div className="pt-2">
                     <Link
                       to={activeDim.to}
-                      className="editorial-link text-xs uppercase tracking-[0.18em] text-[#151515] font-medium pb-1"
+                      className="editorial-link text-xs uppercase tracking-[0.18em] text-[#F4F3EE] font-medium pb-1"
                     >
                       <span>{activeDim.ctaLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#777B64]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#9AA082]" />
                     </Link>
                   </div>
                 </motion.div>

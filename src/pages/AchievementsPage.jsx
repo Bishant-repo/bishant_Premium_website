@@ -48,7 +48,7 @@ export default function AchievementsPage() {
     lightboxState.index >= 0 ? lightboxState.items[lightboxState.index] : null;
 
   return (
-    <div className="bg-[#F7F6F2] text-[#222222] pt-[72px]">
+    <div className="bg-[#101010] text-[#F4F3EE] pt-[72px]">
       <SEOHead
         title="Achievements, Leadership & Athletics"
         description="Complete verified archive of Bishant Prasad Bidari's Director's Merit Awards, Best Student's Award, Hack4Sustainability 2025 wins, Hult Prize Runner-Up honors, Student Council leadership, and 30+ competitive athletics medals & certificates."
@@ -59,27 +59,26 @@ export default function AchievementsPage() {
         <Breadcrumbs items={[{ label: 'Achievements & Athletics' }]} />
 
         <div className="max-w-3xl space-y-4 mb-10">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#777B64]">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#9AA082]">
             Visual Archive · Verified Milestones
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-light leading-[1.08] tracking-[-0.03em] text-[#151515]">
+          <h1 className="font-display text-4xl sm:text-5xl font-light leading-[1.08] tracking-[-0.03em] text-[#F4F3EE]">
             Merit, competitions, leadership, and{' '}
-            <span className="font-editorial italic font-normal text-[#565650]">
+            <span className="font-editorial italic font-normal text-[#C7C5BD]">
               30+ athletic medals.
             </span>
           </h1>
-          <p className="text-base text-[#565650] leading-relaxed">
+          <p className="text-base text-[#A6A59E] leading-relaxed">
             Every photograph, certificate, trophy, and medal in this archive represents a verified
             milestone across academics, hackathons, campus governance, and competitive sport. Select
             any card to inspect all associated certificates and photographs in the lightbox.
           </p>
         </div>
 
-        {/* Filter Bar */}
         <div
           role="group"
           aria-label="Filter achievements by category"
-          className="flex flex-wrap gap-2.5 pb-10 mb-12 border-b border-[#222222]/10"
+          className="flex flex-wrap gap-2.5 pb-10 mb-12 border-b border-white/10"
         >
           {categories.map((cat) => {
             const count =
@@ -96,11 +95,11 @@ export default function AchievementsPage() {
                 onClick={() => setSelected(cat)}
                 className={`text-xs uppercase tracking-[0.16em] px-4 py-2 border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#151515] text-[#F7F6F2] border-[#151515]'
-                    : 'text-[#565650] border-[#222222]/15 hover:border-[#222222]/45 hover:text-[#151515]'
+                    ? 'bg-[#F4F3EE] text-[#101010] border-[#F4F3EE] font-medium'
+                    : 'text-[#A6A59E] border-white/15 hover:border-white/45 hover:text-[#F4F3EE]'
                 }`}
               >
-                {cat} <span className="opacity-60 ml-1">({count})</span>
+                {cat} <span className="opacity-65 ml-1">({count})</span>
               </button>
             );
           })}
@@ -112,12 +111,12 @@ export default function AchievementsPage() {
             return (
               <article
                 key={item.id}
-                className="bg-[#FCFBF8] border border-[#222222]/10 overflow-hidden flex flex-col h-full"
+                className="bg-[#181816] border border-white/10 overflow-hidden flex flex-col h-full hover:border-[#9AA082]/45 transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => openAchievementGallery(item, 0)}
-                  className="group relative block w-full aspect-[4/3] overflow-hidden bg-[#E9E7E1] cursor-pointer"
+                  className="group relative block w-full aspect-[4/3] overflow-hidden bg-[#121210] cursor-pointer"
                 >
                   <img
                     src={item.image}
@@ -126,33 +125,32 @@ export default function AchievementsPage() {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                   {galleryCount > 1 && (
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-[#151515]/85 text-[#F4F3EE] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-[#101010]/88 border border-white/15 text-[#F4F3EE] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
                       <Images className="w-3 h-3" />
                       <span>{galleryCount} Certificates &amp; Photos</span>
                     </span>
                   )}
-                  <span className="absolute top-3 right-3 w-8 h-8 bg-[#151515]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="absolute top-3 right-3 w-8 h-8 bg-[#101010]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Plus className="w-4 h-4" />
                   </span>
                 </button>
 
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#777B64]">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#9AA082]">
                       {item.category} · {item.date}
                     </p>
-                    <h2 className="font-display text-lg font-medium text-[#151515] leading-snug">
+                    <h2 className="font-display text-lg font-normal text-[#F4F3EE] leading-snug">
                       {item.title}
                     </h2>
-                    <p className="text-xs text-[#6A6962]">{item.organization}</p>
-                    <p className="text-sm text-[#52524C] leading-relaxed pt-1">
+                    <p className="text-xs text-[#8E8D85]">{item.organization}</p>
+                    <p className="text-sm text-[#B8B6AE] leading-relaxed pt-1">
                       {item.description}
                     </p>
                   </div>
 
-                  {/* Mini thumbnail strip when an achievement holds multiple certificates */}
                   {galleryCount > 1 && (
-                    <div className="pt-3 border-t border-[#222222]/10 space-y-2.5">
+                    <div className="pt-3 border-t border-white/10 space-y-2.5">
                       <div className="flex flex-wrap gap-1.5">
                         {item.gallery.map((g, gIdx) => (
                           <button
@@ -160,7 +158,7 @@ export default function AchievementsPage() {
                             type="button"
                             onClick={() => openAchievementGallery(item, gIdx)}
                             title={g.title}
-                            className="w-11 h-9 overflow-hidden border border-[#222222]/15 bg-[#E9E7E1] hover:border-[#777B64] transition-colors cursor-pointer"
+                            className="w-11 h-9 overflow-hidden border border-white/15 bg-[#111110] hover:border-[#9AA082] transition-colors cursor-pointer"
                           >
                             <img
                               src={g.image}
@@ -174,7 +172,7 @@ export default function AchievementsPage() {
                       <button
                         type="button"
                         onClick={() => openAchievementGallery(item, 0)}
-                        className="text-left text-[11px] uppercase tracking-[0.18em] text-[#222222] hover:text-[#777B64] cursor-pointer"
+                        className="text-left text-[11px] uppercase tracking-[0.18em] text-[#F4F3EE] hover:text-[#9AA082] cursor-pointer"
                       >
                         Browse All {galleryCount} Items →
                       </button>

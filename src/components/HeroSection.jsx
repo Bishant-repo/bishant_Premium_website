@@ -7,7 +7,7 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
-import { ArrowDownRight, Download, Move } from 'lucide-react';
+import { ArrowDownRight, Download, Wind } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
 const Hero3DBackground = lazy(() => import('./Hero3DBackground'));
@@ -39,24 +39,25 @@ function detectHeroWebGL() {
 export default function HeroSection() {
   const sectionRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const pulseRef = useRef(0);
   const prefersReduced = useReducedMotion();
   const [hasWebGL] = useState(detectHeroWebGL);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Smooth spring-driven pointer & touch gesture motion values (-0.5 to 0.5)
+  // Smooth spring-driven pointer & drag gesture motion values (-0.5 to 0.5)
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 70, damping: 22, mass: 0.8 });
-  const springY = useSpring(rawY, { stiffness: 70, damping: 22, mass: 0.8 });
+  const springX = useSpring(rawX, { stiffness: 68, damping: 22, mass: 0.85 });
+  const springY = useSpring(rawY, { stiffness: 68, damping: 22, mass: 0.85 });
 
   // Multi-plane optical depth transforms
-  const bgX = useTransform(springX, [-0.5, 0.5], [22, -22]);
-  const bgY = useTransform(springY, [-0.5, 0.5], [14, -14]);
-  const portraitX = useTransform(springX, [-0.5, 0.5], [-18, 18]);
-  const portraitTiltY = useTransform(springX, [-0.5, 0.5], [-5.5, 5.5]);
-  const portraitTiltX = useTransform(springY, [-0.5, 0.5], [4, -4]);
-  const haloX = useTransform(springX, [-0.5, 0.5], [-36, 36]);
-  const haloY = useTransform(springY, [-0.5, 0.5], [-26, 26]);
+  const bgX = useTransform(springX, [-0.5, 0.5], [20, -20]);
+  const bgY = useTransform(springY, [-0.5, 0.5], [12, -12]);
+  const portraitX = useTransform(springX, [-0.5, 0.5], [-16, 16]);
+  const portraitTiltY = useTransform(springX, [-0.5, 0.5], [-5, 5]);
+  const portraitTiltX = useTransform(springY, [-0.5, 0.5], [3.5, -3.5]);
+  const haloX = useTransform(springX, [-0.5, 0.5], [-40, 40]);
+  const haloY = useTransform(springY, [-0.5, 0.5], [-24, 24]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -95,6 +96,7 @@ export default function HeroSection() {
 
   const handlePointerDown = (e) => {
     setIsDragging(true);
+    pulseRef.current = 1.0; // Send a calm atmospheric wind pulse across Everest's clouds
     updateGesture(e.clientX, e.clientY, e.currentTarget);
   };
 
@@ -125,7 +127,7 @@ export default function HeroSection() {
         isDragging ? 'cursor-grabbing' : ''
       }`}
     >
-      {/* Plane 1: Art-Directed Dark Limewash Architectural Studio Backdrop */}
+      {/* Plane 1: Subtle Dark Architectural Plaster Sky Atmosphere */}
       <motion.div
         aria-hidden="true"
         style={prefersReduced ? undefined : { x: bgX, y: bgY }}
@@ -134,42 +136,42 @@ export default function HeroSection() {
         <img
           src={siteConfig.portraits.heroBackdrop}
           alt=""
-          className="w-full h-full object-cover opacity-80 select-none"
+          className="w-full h-full object-cover opacity-55 select-none"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 48% 58% at 50% 42%, rgba(233, 231, 225, 0.09) 0%, rgba(21, 21, 21, 0.42) 48%, rgba(16, 16, 16, 0.94) 100%)',
+              'radial-gradient(ellipse 56% 52% at 50% 38%, rgba(233, 231, 225, 0.08) 0%, rgba(18, 18, 17, 0.5) 52%, rgba(16, 16, 16, 0.96) 100%)',
           }}
         />
       </motion.div>
 
-      {/* Plane 2: Interactive 3D Architectural Orbital Background */}
+      {/* Plane 2: Interactive 3D Mt. Everest (Sagarmatha) & Flowing Himalayan Cloud Sea */}
       {hasWebGL && !prefersReduced && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[2] pointer-events-none opacity-90"
+          className="absolute inset-0 z-[2] pointer-events-none"
         >
           <Hero3DErrorBoundary>
             <Suspense fallback={null}>
-              <Hero3DBackground pointerRef={pointerRef} />
+              <Hero3DBackground pointerRef={pointerRef} pulseRef={pulseRef} />
             </Suspense>
           </Hero3DErrorBoundary>
         </div>
       )}
 
-      {/* Plane 3: Dynamic Gesture-Tracked Studio Rim Spotlight */}
+      {/* Plane 3: Dynamic Gesture-Tracked Alpine Summit Backlight */}
       <motion.div
         aria-hidden="true"
         style={prefersReduced ? undefined : { x: haloX, y: haloY }}
-        className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full blur-3xl z-[3] pointer-events-none opacity-40"
+        className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full blur-3xl z-[3] pointer-events-none opacity-38"
       >
         <div
           className="w-full h-full rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(233,231,225,0.28) 0%, rgba(119,123,100,0.16) 45%, transparent 72%)',
+              'radial-gradient(circle, rgba(233,231,225,0.26) 0%, rgba(119,123,100,0.14) 48%, transparent 72%)',
           }}
         />
       </motion.div>
@@ -195,11 +197,11 @@ export default function HeroSection() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4"
         >
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#D8D6CE] font-medium">
+          <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#E3E1D9] font-medium">
             {siteConfig.name}
           </p>
-          <p className="text-[11px] sm:text-xs tracking-[0.14em] text-[#9E9D95]">
-            {siteConfig.location} <span className="mx-2 text-[#777B64]">|</span>{' '}
+          <p className="text-[11px] sm:text-xs tracking-[0.14em] text-[#B0AFA7]">
+            {siteConfig.location} <span className="mx-2 text-[#8E9378]">|</span>{' '}
             {siteConfig.availability}
           </p>
         </motion.div>
@@ -218,8 +220,8 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A9E86] mb-4">
-                Personal Digital Portfolio
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#A2A78C] mb-4">
+                Sagarmatha · Cloud &amp; Architecture
               </p>
               <h1 className="font-display text-[2.6rem] sm:text-5xl xl:text-[3.75rem] font-light leading-[1.04] tracking-[-0.03em] text-[#F4F3EE]">
                 Technology.
@@ -274,7 +276,7 @@ export default function HeroSection() {
               transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-7 max-w-md lg:ml-auto"
             >
-              <p className="text-[15px] sm:text-base text-[#D3D1C9] leading-[1.75] font-light">
+              <p className="text-[15px] sm:text-base text-[#D7D5CD] leading-[1.75] font-light">
                 {siteConfig.heroSubtitle}
               </p>
 
@@ -285,7 +287,7 @@ export default function HeroSection() {
                   onClick={scrollToNext}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex items-center gap-2.5 bg-[#F7F6F2] text-[#151515] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E9E7E1] transition-colors duration-300 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 bg-[#F4F3EE] text-[#101010] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E5E3DA] transition-colors duration-300 cursor-pointer"
                 >
                   <span>Explore My Journey</span>
                   <ArrowDownRight className="w-4 h-4" />
@@ -308,12 +310,12 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Scroll & Interactive Gesture Indicator */}
-      <div className="relative z-20 w-full border-t border-white/[0.07] bg-[#101010]/85 backdrop-blur-xs">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.22em] text-[#8E8D86]">
+      {/* Bottom Scroll & Interactive Cloud Wind Indicator */}
+      <div className="relative z-20 w-full border-t border-white/[0.08] bg-[#101010]/85 backdrop-blur-xs">
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.22em] text-[#9A9991]">
           <span className="inline-flex items-center gap-2">
-            <Move className="w-3.5 h-3.5 text-[#777B64]" />
-            <span>Move or Drag to Shift 3D Depth</span>
+            <Wind className="w-3.5 h-3.5 text-[#8E9378]" />
+            <span>Move, Drag or Click to Part the Everest Clouds · 8,848.86m</span>
           </span>
           <button
             type="button"

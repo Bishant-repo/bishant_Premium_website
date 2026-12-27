@@ -10,7 +10,6 @@ export default function Navbar() {
   const location = useLocation();
   const prefersReduced = useReducedMotion();
 
-  const isHomeHero = location.pathname === '/' && !scrolled;
   const mobileOpen = mobileMenuPath === location.pathname;
   const setMobileOpen = (next) => {
     setMobileMenuPath((prev) => {
@@ -21,7 +20,7 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -36,10 +35,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-        isHomeHero
-          ? 'bg-transparent border-b border-white/[0.06] text-[#F4F3EE]'
-          : 'bg-[#F7F6F2]/92 backdrop-blur-md border-b border-[#222222]/[0.09] text-[#222222]'
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 text-[#F4F3EE] ${
+        scrolled
+          ? 'bg-[#101010]/88 backdrop-blur-md border-b border-white/[0.09]'
+          : 'bg-transparent border-b border-white/[0.06]'
       }`}
     >
       <nav
@@ -52,13 +51,7 @@ export default function Navbar() {
           id="nav-brand"
           className="group flex items-center gap-3 focus-visible:outline-none"
         >
-          <span
-            className={`w-8 h-8 flex items-center justify-center font-editorial text-lg tracking-tight border transition-colors duration-300 ${
-              isHomeHero
-                ? 'border-white/20 text-[#F4F3EE] group-hover:border-white/50'
-                : 'border-[#222222]/20 text-[#222222] group-hover:border-[#777B64]'
-            }`}
-          >
+          <span className="w-8 h-8 flex items-center justify-center font-editorial text-lg tracking-tight border border-white/20 text-[#F4F3EE] group-hover:border-[#9AA082] transition-colors duration-300">
             {siteConfig.monogram}
           </span>
           <span className="font-display text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em]">
@@ -79,22 +72,12 @@ export default function Navbar() {
                 to={item.path}
                 id={`nav-link-${item.label.toLowerCase()}`}
                 className={`relative text-[13px] tracking-[0.04em] py-1 transition-colors duration-300 ${
-                  isHomeHero
-                    ? active
-                      ? 'text-[#F4F3EE]'
-                      : 'text-[#A6A59E] hover:text-[#F4F3EE]'
-                    : active
-                      ? 'text-[#151515] font-medium'
-                      : 'text-[#565650] hover:text-[#151515]'
+                  active ? 'text-[#F4F3EE] font-medium' : 'text-[#A6A59E] hover:text-[#F4F3EE]'
                 }`}
               >
                 {item.label}
                 {active && (
-                  <span
-                    className={`absolute left-0 right-0 -bottom-0.5 h-px ${
-                      isHomeHero ? 'bg-[#F4F3EE]' : 'bg-[#777B64]'
-                    }`}
-                  />
+                  <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-[#9AA082]" />
                 )}
               </Link>
             );
@@ -107,11 +90,7 @@ export default function Navbar() {
             href={siteConfig.cvPath}
             download={siteConfig.cvFilename}
             id="nav-download-cv"
-            className={`hidden sm:inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] px-4 py-2.5 border transition-all duration-300 ${
-              isHomeHero
-                ? 'border-white/25 text-[#F4F3EE] hover:bg-[#F4F3EE] hover:text-[#151515]'
-                : 'border-[#222222]/25 text-[#222222] hover:bg-[#151515] hover:text-[#F7F6F2] hover:border-[#151515]'
-            }`}
+            className="hidden sm:inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] px-4 py-2.5 border border-white/25 text-[#F4F3EE] hover:bg-[#F4F3EE] hover:text-[#101010] hover:border-[#F4F3EE] transition-all duration-300"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download CV</span>
@@ -123,11 +102,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className={`lg:hidden p-2 border transition-colors ${
-              isHomeHero
-                ? 'border-white/20 text-[#F4F3EE]'
-                : 'border-[#222222]/15 text-[#222222]'
-            }`}
+            className="lg:hidden p-2 border border-white/20 text-[#F4F3EE] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -142,7 +117,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReduced ? 0 : -12 }}
             transition={{ duration: prefersReduced ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-[#151515] text-[#F4F3EE] overflow-y-auto px-6 py-8 flex flex-col justify-between"
+            className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-[#101010] text-[#F4F3EE] overflow-y-auto px-6 py-8 flex flex-col justify-between"
           >
             <div className="space-y-1">
               {siteConfig.navigation.map((item, idx) => {
@@ -161,7 +136,7 @@ export default function Navbar() {
                     <span className="font-display text-2xl font-light tracking-tight">
                       {item.label}
                     </span>
-                    <span className="text-[11px] tracking-[0.2em] text-[#777B64]">
+                    <span className="text-[11px] tracking-[0.2em] text-[#9AA082]">
                       0{idx + 1}
                     </span>
                   </Link>
@@ -185,7 +160,7 @@ export default function Navbar() {
               <a
                 href={siteConfig.cvPath}
                 download={siteConfig.cvFilename}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#F7F6F2] text-[#151515] py-3.5 px-5 text-xs uppercase tracking-[0.18em] font-medium"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#F4F3EE] text-[#101010] py-3.5 px-5 text-xs uppercase tracking-[0.18em] font-medium"
               >
                 <Download className="w-4 h-4" />
                 <span>Download CV (PDF)</span>
