@@ -40,6 +40,7 @@ export const siteConfig = {
     monochrome: '/assets/profile/editorial-monochrome.webp',
     speaking: '/assets/profile/speaking-editorial.webp',
     kathmandu: '/assets/profile/kathmandu-portrait.webp',
+    formalEditorial: '/assets/profile/formal-editorial.webp',
     podium: '/assets/leadership/hult-podium.webp',
   },
   education: [

@@ -2,7 +2,15 @@ import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
-export default function Lightbox({ item, onClose, onPrev, onNext, hasMultiple = false }) {
+export default function Lightbox({
+  item,
+  onClose,
+  onPrev,
+  onNext,
+  hasMultiple = false,
+  currentIndex = 0,
+  totalCount = 1,
+}) {
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -47,6 +55,11 @@ export default function Lightbox({ item, onClose, onPrev, onNext, hasMultiple = 
               <div className="min-w-0">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A9E86]">
                   {[item.category, item.date].filter(Boolean).join(' · ')}
+                  {hasMultiple && totalCount > 1 && (
+                    <span className="ml-2.5 text-[#D5D8C7]">
+                      ({currentIndex + 1} / {totalCount})
+                    </span>
+                  )}
                 </p>
                 <h3 className="text-base sm:text-lg font-medium text-[#F4F3EE] mt-0.5 truncate">
                   {item.title}
@@ -59,7 +72,7 @@ export default function Lightbox({ item, onClose, onPrev, onNext, hasMultiple = 
                 type="button"
                 onClick={onClose}
                 aria-label="Close preview"
-                className="shrink-0 p-2 text-[#A6A59E] hover:text-[#F4F3EE] transition-colors border border-white/10 hover:border-white/25"
+                className="shrink-0 p-2 text-[#A6A59E] hover:text-[#F4F3EE] transition-colors border border-white/10 hover:border-white/25 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -72,7 +85,7 @@ export default function Lightbox({ item, onClose, onPrev, onNext, hasMultiple = 
                   type="button"
                   onClick={onPrev}
                   aria-label="Previous image"
-                  className="absolute left-3 sm:left-5 z-10 p-2.5 bg-[#151515]/85 border border-white/15 text-[#F4F3EE] hover:bg-[#222220] transition-colors"
+                  className="absolute left-3 sm:left-5 z-10 p-2.5 bg-[#151515]/85 border border-white/15 text-[#F4F3EE] hover:bg-[#222220] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -89,7 +102,7 @@ export default function Lightbox({ item, onClose, onPrev, onNext, hasMultiple = 
                   type="button"
                   onClick={onNext}
                   aria-label="Next image"
-                  className="absolute right-3 sm:right-5 z-10 p-2.5 bg-[#151515]/85 border border-white/15 text-[#F4F3EE] hover:bg-[#222220] transition-colors"
+                  className="absolute right-3 sm:right-5 z-10 p-2.5 bg-[#151515]/85 border border-white/15 text-[#F4F3EE] hover:bg-[#222220] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>

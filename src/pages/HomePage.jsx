@@ -562,23 +562,39 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {homepageAchievements.map((item, idx) => (
+            {homepageAchievements.map((item, idx) => {
+              const count = item.gallery ? item.gallery.length : 1;
+              return (
               <Reveal key={item.id} delay={idx * 0.05}>
                 <button
                   type="button"
-                  onClick={() =>
-                    openLightbox(
-                      homepageAchievements.map((a) => ({
-                        title: a.title,
-                        subtitle: a.organization,
-                        category: a.category,
-                        date: a.date,
-                        image: a.image,
-                        description: a.description,
-                      })),
-                      idx
-                    )
-                  }
+                  onClick={() => {
+                    if (item.gallery && item.gallery.length > 0) {
+                      openLightbox(
+                        item.gallery.map((g) => ({
+                          title: g.title,
+                          subtitle: item.organization,
+                          category: item.category,
+                          date: g.date || item.date,
+                          image: g.image,
+                          description: g.description || item.description,
+                        })),
+                        0
+                      );
+                    } else {
+                      openLightbox(
+                        homepageAchievements.map((a) => ({
+                          title: a.title,
+                          subtitle: a.organization,
+                          category: a.category,
+                          date: a.date,
+                          image: a.image,
+                          description: a.description,
+                        })),
+                        idx
+                      );
+                    }
+                  }}
                   className="group w-full text-left bg-[#FCFBF8] border border-[#222222]/10 overflow-hidden hover:border-[#777B64]/60 transition-all duration-300 cursor-pointer flex flex-col h-full"
                 >
                   <div className="relative overflow-hidden bg-[#E9E7E1] aspect-[4/3]">
@@ -588,6 +604,11 @@ export default function HomePage() {
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     />
+                    {count > 1 && (
+                      <span className="absolute bottom-3 left-3 bg-[#151515]/85 text-[#F4F3EE] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
+                        {count} Certificates &amp; Photos
+                      </span>
+                    )}
                     <span className="absolute top-3 right-3 w-8 h-8 bg-[#151515]/75 text-[#F4F3EE] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <Plus className="w-4 h-4" />
                     </span>
@@ -608,7 +629,8 @@ export default function HomePage() {
                   </div>
                 </button>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -901,6 +923,8 @@ export default function HomePage() {
       {/* Accessible Image Lightbox */}
       <Lightbox
         item={currentLightboxItem}
+        currentIndex={lightboxState.index}
+        totalCount={lightboxState.items.length}
         onClose={closeLightbox}
         hasMultiple={lightboxState.items.length > 1}
         onPrev={() =>

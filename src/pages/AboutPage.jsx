@@ -136,31 +136,45 @@ export default function AboutPage() {
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-            <Reveal className="md:col-span-7 space-y-3">
+            <Reveal className="md:col-span-5 space-y-3">
               <div className="overflow-hidden bg-[#E9E7E1] border border-[#222222]/10">
                 <img
                   src={siteConfig.portraits.speaking}
                   alt="Bishant Prasad Bidari speaking at School of Information Technology"
                   loading="lazy"
-                  className="w-full aspect-[16/10] object-cover"
+                  className="w-full aspect-[4/3.6] object-cover"
                 />
               </div>
               <p className="text-xs uppercase tracking-[0.16em] text-[#6E6D66]">
-                Product Pitching &amp; Technical Presentation · School of Information Technology
+                Technical Presentation · School of Information Technology
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="md:col-span-5 space-y-3">
+            <Reveal delay={0.08} className="md:col-span-4 space-y-3">
               <div className="overflow-hidden bg-[#E9E7E1] border border-[#222222]/10">
                 <img
                   src={siteConfig.portraits.kathmandu}
                   alt="Bishant Prasad Bidari overlooking Kathmandu Valley"
                   loading="lazy"
-                  className="w-full aspect-[4/4.3] object-cover"
+                  className="w-full aspect-[4/4.5] object-cover"
                 />
               </div>
               <p className="text-xs uppercase tracking-[0.16em] text-[#6E6D66]">
-                Rooted in Kathmandu, building for global standards
+                Kathmandu Valley · Rooted in Nepal
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.14} className="md:col-span-3 space-y-3">
+              <div className="overflow-hidden bg-[#E9E7E1] border border-[#222222]/10">
+                <img
+                  src={siteConfig.portraits.formalEditorial}
+                  alt="Formal portrait of Bishant Prasad Bidari"
+                  loading="lazy"
+                  className="w-full aspect-[4/6] object-cover"
+                />
+              </div>
+              <p className="text-xs uppercase tracking-[0.16em] text-[#6E6D66]">
+                Editorial Portrait
               </p>
             </Reveal>
           </div>

@@ -7,9 +7,65 @@ export const achievements = [
     organization: 'Thames International College',
     featured: true,
     image: '/assets/achievements/merit-award-ceremony.webp',
-    secondaryImage: '/assets/achievements/merit-award-cert.webp',
     description:
       'Awarded scholastic distinction across five consecutive semesters of the Bachelor of Information Management (BIM) program, maintaining a 3.60 CGPA.',
+    gallery: [
+      {
+        image: '/assets/achievements/merit-award-ceremony.webp',
+        title: "Director's Merit Award Ceremony",
+        date: 'Feb 25, 2025',
+        description: "Receiving the Director's Merit Award at Thames International College.",
+      },
+      {
+        image: '/assets/achievements/merit-sem-1.webp',
+        title: "Director's Merit Award — BIM First Semester",
+        date: 'Nov 26, 2023',
+        description: 'Official scholastic distinction certificate for BIM Semester 1.',
+      },
+      {
+        image: '/assets/achievements/merit-sem-2.webp',
+        title: "Director's Merit Award — BIM Second Semester",
+        date: 'Mar 17, 2024',
+        description: 'Official scholastic distinction certificate for BIM Semester 2.',
+      },
+      {
+        image: '/assets/achievements/merit-sem-3.webp',
+        title: "Director's Merit Award — BIM Third Semester",
+        date: 'Sep 1, 2024',
+        description: 'Official scholastic distinction certificate for BIM Semester 3.',
+      },
+      {
+        image: '/assets/achievements/merit-sem-4.webp',
+        title: "Director's Merit Award — BIM Fourth Semester",
+        date: 'Feb 25, 2025',
+        description: 'Official scholastic distinction certificate for BIM Semester 4.',
+      },
+      {
+        image: '/assets/achievements/merit-sem-5.webp',
+        title: "Director's Merit Award — BIM Fifth Semester",
+        date: 'Sep 24, 2025',
+        description: 'Official scholastic distinction certificate for BIM Semester 5.',
+      },
+    ],
+  },
+  {
+    id: 'best-student-award',
+    title: "Best Student's Award — Letter of Appreciation",
+    category: 'Academic',
+    date: '2071 B.S. (Third Term)',
+    organization: 'Radiant Public Boarding School, Kathmandu',
+    featured: false,
+    image: '/assets/achievements/best-student-award.webp',
+    description:
+      "Recognized with a formal Letter of Appreciation from the Principal for achieving the Best Student's Award in Third Term 2071 B.S. (Class Five 'A') — an early academic milestone reflecting consistent discipline.",
+    gallery: [
+      {
+        image: '/assets/achievements/best-student-award.webp',
+        title: "Best Student's Award — Letter of Appreciation",
+        date: '2071-10-27 B.S.',
+        description: 'Awarded by Radiant Public Boarding School for Third Term 2071 B.S.',
+      },
+    ],
   },
   {
     id: 'hack4sustainability-winner',
@@ -19,9 +75,34 @@ export const achievements = [
     organization: 'Team Green Stack · Thames InnoWave 2025, School of Information Technology',
     featured: true,
     image: '/assets/achievements/hack4sustainability-winner.webp',
-    secondaryImage: '/assets/achievements/hack4sustainability-pitch.webp',
     description:
       'Won both Best Overall Solution (1st Place) and Best Product Pitch for GreenTrack, demonstrating full-stack technical execution alongside clear product storytelling.',
+    gallery: [
+      {
+        image: '/assets/achievements/hack4sustainability-winner.webp',
+        title: 'Best Overall Solution — 1st Place (Team Green Stack)',
+        date: 'Aug 21–22, 2025',
+        description: '1st Place Certificate of Achievement at Hack4Sustainability 2025.',
+      },
+      {
+        image: '/assets/achievements/hack4sustainability-pitch.webp',
+        title: 'Best Product Pitch Award (Team Green Stack)',
+        date: 'Aug 21–22, 2025',
+        description: 'Certificate of Achievement for Best Product Pitch at Hack4Sustainability 2025.',
+      },
+      {
+        image: '/assets/achievements/hack4sustainability-participation.webp',
+        title: 'Hack4Sustainability 2025 — Certificate of Participation',
+        date: 'Aug 21–22, 2025',
+        description: 'Official participation certificate for Thames InnoWave 2025 Hackathon.',
+      },
+      {
+        image: '/assets/profile/speaking-editorial.webp',
+        title: 'Presenting GreenTrack — School of Information Technology',
+        date: 'Aug 2025',
+        description: 'Presenting the GreenTrack concept and carbon tracking architecture.',
+      },
+    ],
   },
   {
     id: 'hult-prize-runner-up',
@@ -31,9 +112,28 @@ export const achievements = [
     organization: 'Hult Prize at Thames International College',
     featured: true,
     image: '/assets/achievements/hult-runnerup-cert.webp',
-    secondaryImage: '/assets/achievements/hult-pitch-stage.webp',
     description:
       'Earned 1st Runner-Up honors pitching GreenTrack as a scalable sustainability venture in front of the on-campus Hult Prize judging panel.',
+    gallery: [
+      {
+        image: '/assets/achievements/hult-runnerup-cert.webp',
+        title: '1st Runner-Up Certificate & Medal — Hult Prize 2026',
+        date: 'Feb 25, 2026',
+        description: 'Official 1st Runner-Up recognition and medal at Thames International College.',
+      },
+      {
+        image: '/assets/achievements/hult-pitch-stage.webp',
+        title: 'Live Stage Pitch — Thames Hult Prize',
+        date: 'Feb 2026',
+        description: 'Pitching GreenTrack live in front of the Hult Prize judging panel.',
+      },
+      {
+        image: '/assets/achievements/hult-trophy.webp',
+        title: 'Hult Prize at Thames — Recognition Trophy',
+        date: '2025 – 2026',
+        description: 'Token of appreciation and recognition trophy from Hult Prize at Thames.',
+      },
+    ],
   },
   {
     id: 'hult-organizing-committee',
@@ -43,9 +143,22 @@ export const achievements = [
     organization: 'Hult Prize at Thames International College',
     featured: true,
     image: '/assets/leadership/hult-podium.webp',
-    secondaryImage: '/assets/leadership/hult-organizing-committee.webp',
     description:
       'Served on the official Organizing Committee for the 2024–2025 Hult Prize On-Campus Program, supporting event coordination, stage operations, and participant engagement.',
+    gallery: [
+      {
+        image: '/assets/leadership/hult-podium.webp',
+        title: 'Speaking at Hult Prize 2024–2025 On-Campus Program',
+        date: 'Feb 2025',
+        description: 'Addressing attendees at the Thames International College Hult Prize program.',
+      },
+      {
+        image: '/assets/leadership/hult-organizing-committee.webp',
+        title: 'Organizing Committee Certificate — Hult Prize 2024–2025',
+        date: 'Feb 25, 2025',
+        description: 'Official Organizing Committee Member certificate signed by Hult Prize Foundation.',
+      },
+    ],
   },
   {
     id: 'student-council-treasurer',
@@ -78,7 +191,7 @@ export const achievements = [
     featured: true,
     image: '/assets/achievements/medals-collection.webp',
     description:
-      'A decade of competitive athletics across basketball, volleyball, track & field relay, dodgeball, kabaddi, and futsal — shaping discipline, composure under pressure, and team chemistry.',
+      'Over 30 medals earned across competitive basketball, volleyball, track & field relay, football, futsal, dodgeball, and kabaddi — shaping discipline, composure under pressure, and teamwork.',
   },
   {
     id: 'basketball-top-scorer',
@@ -89,7 +202,7 @@ export const achievements = [
     featured: true,
     image: '/assets/achievements/basketball-top-scorer.webp',
     description:
-      'Awarded Top Scorer of the Games of Thames Basketball Tournament.',
+      'Awarded Top Scorer Trophy of the Games of Thames Basketball Tournament.',
   },
   {
     id: 'multi-time-basketball-champion',
@@ -99,32 +212,132 @@ export const achievements = [
     organization: '7th & 8th Excelsior Cup · New Vision Valley Wide · Radiant Sports Week',
     featured: false,
     image: '/assets/achievements/excelsior-cup-8th.webp',
-    secondaryImage: '/assets/achievements/new-vision-basketball.webp',
     description:
-      'Secured First Position across consecutive valley-wide and inter-school senior boys basketball championships, including back-to-back 7th and 8th Excelsior Cup titles and the New Vision Valley Wide Tournament.',
+      'Secured First Position across four major basketball championships: back-to-back 7th and 8th Excelsior Cup Senior Boys titles, New Vision Valley Wide Inter-School Tournament, and Radiant Sports Week Senior Boys.',
+    gallery: [
+      {
+        image: '/assets/achievements/excelsior-cup-8th.webp',
+        title: '1st Position — 8th The Excelsior Cup Basketball Tournament',
+        date: '2076 B.S.',
+        description: 'Senior Boys Champion representing Radiant Public Boarding School.',
+      },
+      {
+        image: '/assets/achievements/excelsior-cup-7th.webp',
+        title: '1st Position — 7th The Excelsior Cup Basketball Tournament',
+        date: '2075 B.S.',
+        description: 'Senior Boys Champion representing Radiant Public Boarding School.',
+      },
+      {
+        image: '/assets/achievements/new-vision-basketball.webp',
+        title: 'Winner — New Vision Valley Wide Inter-School Basketball Tournament',
+        date: '2075 B.S.',
+        description: 'Valley-wide inter-school basketball championship ("Season First").',
+      },
+      {
+        image: '/assets/achievements/radiant-basketball-2076.webp',
+        title: '1st Position — Basketball (Senior Boys), Radiant Sports Week',
+        date: 'Falgun 2076 B.S.',
+        description: 'First position in Senior Boys Basketball during Sports Week 2076 B.S.',
+      },
+    ],
   },
   {
     id: 'basketball-runner-up-plaque',
-    title: '3×3 Basketball & Inter-School Runner-Up Finishes',
+    title: 'Basketball Runner-Up Finishes & Camp Training',
     category: 'Athletics',
-    date: '2018 – 2081 B.S.',
-    organization: 'Radiant 3×3 (2081 B.S.) · 6th Excelsior · 8th Greenfield · LRI Fest · 8th Jeeten Thakuri',
+    date: '2072 – 2081 B.S.',
+    organization: '3×3 (2081 B.S.) · 6th Excelsior · 8th Greenfield · LRI Fest · 8th Jeeten Thakuri · Samriddhi Camp',
     featured: false,
     image: '/assets/achievements/basketball-3x3-runnerup.webp',
     description:
-      'Consistent podium finishes across Kathmandu valley 3×3 and 5-on-5 basketball tournaments alongside futsal competition.',
+      'Consistent valley-wide basketball runner-up podiums across 3×3 and 5-on-5 inter-school tournaments, alongside formal fundamentals training at Samriddhi Basketball Camp 2020.',
+    gallery: [
+      {
+        image: '/assets/achievements/basketball-3x3-runnerup.webp',
+        title: 'Runner-Up Plaque — 3×3 Basketball (19th Anniversary)',
+        date: 'Falgun 2081 B.S.',
+        description: 'Runner-up trophy plaque in 3×3 Basketball (Exsors Boys) at Radiant 19th Anniversary.',
+      },
+      {
+        image: '/assets/achievements/excelsior-cup-6th.webp',
+        title: '2nd Position — 6th The Excelsior Cup Basketball Tournament',
+        date: '2074 B.S.',
+        description: 'Senior Boys Second Position at the 6th Excelsior Cup Basketball Tournament.',
+      },
+      {
+        image: '/assets/achievements/jeeten-thakuri-2018.webp',
+        title: '2nd Position — 8th Jeeten Thakuri Memorial Inter-School Basketball',
+        date: 'Dec 9–16, 2018',
+        description: 'Boys category 2nd position (affiliated to Nepal Basketball Association).',
+      },
+      {
+        image: '/assets/achievements/lri-basketball-2019.webp',
+        title: "2nd Position — LRI Inter-School Basketball & Futsal Fest",
+        date: 'Nov 10–16, 2019',
+        description: "Commendation certificate for 2nd Position in Boys' Basketball at LRI School.",
+      },
+      {
+        image: '/assets/achievements/greenfield-basketball-2076.webp',
+        title: '2nd Position — 8th Greenfield Inter-School Basketball Tournament',
+        date: '2076 B.S.',
+        description: 'Senior Boys Second Position at the 8th Greenfield Inter-School Tournament.',
+      },
+      {
+        image: '/assets/achievements/radiant-basketball-2072.webp',
+        title: '2nd Position — Basketball (Junior Boys), Radiant Sports Week',
+        date: '2072 B.S.',
+        description: 'Early Junior Boys Basketball runner-up certificate representing Green House.',
+      },
+      {
+        image: '/assets/achievements/samriddhi-basketball-camp-2020.webp',
+        title: 'Samriddhi Basketball Camp 2020 — Basic Fundamental Course',
+        date: 'Jul 6 – Aug 10, 2020',
+        description: 'Completed basketball fundamentals camp led by National U-16 Coach Ashish Maharjan.',
+      },
+    ],
   },
   {
     id: 'games-of-thames-season-iv',
-    title: 'Games of Thames Season IV — Multi-Event Podiums',
+    title: 'Games of Thames Season IV & Mini Volleyball — Multi-Event Podiums',
     category: 'Athletics',
     date: '2024 – 2025',
-    organization: 'Thames Sports Club',
+    organization: 'Thames Sports Club · Thames International College',
     featured: false,
     image: '/assets/achievements/got-volleyball.webp',
-    secondaryImage: '/assets/achievements/got-dodgeball.webp',
     description:
-      '1st Place in Volleyball, Dodgeball, and Balloon Burst; 2nd Place in Tug of War and Mini Volleyball (Feb 2025).',
+      'Five verified Thames Sports Club podiums: 1st Place in Volleyball, Dodgeball, and Balloon Burst; 2nd Place in Tug of War and Mini Volleyball (Feb 2025).',
+    gallery: [
+      {
+        image: '/assets/achievements/got-volleyball.webp',
+        title: '1st Position — Volleyball (Games of Thames Season IV)',
+        date: 'Games of Thames IV',
+        description: 'First Position in Volleyball during Games of Thames Season IV.',
+      },
+      {
+        image: '/assets/achievements/got-dodgeball.webp',
+        title: '1st Position — Dodgeball (Games of Thames Season IV)',
+        date: 'Games of Thames IV',
+        description: 'First Position in Dodgeball during Games of Thames Season IV.',
+      },
+      {
+        image: '/assets/achievements/got-balloon-burst.webp',
+        title: '1st Position — Balloon Burst (Games of Thames Season IV)',
+        date: 'Games of Thames IV',
+        description: 'First Position in Balloon Burst during Games of Thames Season IV.',
+      },
+      {
+        image: '/assets/achievements/got-tug-of-war.webp',
+        title: '2nd Position — Tug of War (Games of Thames Season IV)',
+        date: 'Games of Thames IV',
+        description: 'Second Position in Tug of War during Games of Thames Season IV.',
+      },
+      {
+        image: '/assets/achievements/mini-volleyball-2025.webp',
+        title: '2nd Position — Mini Volleyball Competition',
+        date: 'February 2025',
+        description: 'Certificate of Achievement for 2nd Place in Mini Volleyball at Thames International College.',
+      },
+    ],
   },
   {
     id: 'athletic-arena-2024',
@@ -135,17 +348,51 @@ export const achievements = [
     featured: false,
     image: '/assets/achievements/athletic-arena-relay.webp',
     description:
-      '1st Place in Relay Race; 2nd Place in Tug of War and Kabaddi at the Athletic Arena Track & Field Showdown.',
+      'Three verified podium finishes at the Athletic Arena Track & Field Showdown: 1st Place in Relay Race, plus 2nd Place in both Tug of War and Kabaddi.',
+    gallery: [
+      {
+        image: '/assets/achievements/athletic-arena-relay.webp',
+        title: '1st Position — Relay Race (Athletic Arena 2024)',
+        date: 'April 27, 2024',
+        description: 'First Position in Relay Race at Army Physical Training & Sports Centre, Lagankhel.',
+      },
+      {
+        image: '/assets/achievements/athletic-arena-tug-of-war.webp',
+        title: '2nd Position — Tug of War (Athletic Arena 2024)',
+        date: 'April 27, 2024',
+        description: 'Second Position in Tug of War at Athletic Arena: Track and Field Showdown.',
+      },
+      {
+        image: '/assets/achievements/athletic-arena-kabaddi.webp',
+        title: '2nd Position — Kabaddi (Athletic Arena 2024)',
+        date: 'April 27, 2024',
+        description: 'Second Position in Kabaddi at Athletic Arena: Track and Field Showdown.',
+      },
+    ],
   },
   {
-    id: 'hult-token-of-love',
-    title: 'Hult Prize at Thames — Recognition Trophy',
-    category: 'Competitions',
-    date: '2025 – 2026',
-    organization: 'Hult Prize at Thames International College',
+    id: 'football-futsal-podiums',
+    title: 'Football & Futsal Championship Podiums',
+    category: 'Athletics',
+    date: '2071 & 2076 B.S.',
+    organization: 'Radiant Public Boarding School Sports Week',
     featured: false,
-    image: '/assets/achievements/hult-trophy.webp',
+    image: '/assets/achievements/radiant-football-2071.webp',
     description:
-      'Recognition trophy presented by Thames International College and Hult Prize for on-campus contributions and competition performance.',
+      '1st Position in Junior Boys Football (Sports Week 2071 B.S.) and 2nd Position in Senior Boys Futsal (Sports Week 2076 B.S.).',
+    gallery: [
+      {
+        image: '/assets/achievements/radiant-football-2071.webp',
+        title: '1st Position — Football (Junior Boys), Sports Week 2071',
+        date: '2071 B.S.',
+        description: 'First Position in Football (Junior Boys) at Radiant Sports Week 2071 B.S.',
+      },
+      {
+        image: '/assets/achievements/radiant-futsal-2076.webp',
+        title: '2nd Position — Futsal (Senior Boys), Sports Week 2076',
+        date: 'Falgun 2076 B.S.',
+        description: 'Second Position in Senior Boys Futsal during Sports Week 2076 B.S.',
+      },
+    ],
   },
 ];

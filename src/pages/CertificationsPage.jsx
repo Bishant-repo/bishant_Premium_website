@@ -167,6 +167,8 @@ export default function CertificationsPage() {
 
       <Lightbox
         item={currentItem}
+        currentIndex={lightboxState.index}
+        totalCount={lightboxState.items.length}
         onClose={() => setLightboxState({ items: [], index: -1 })}
         hasMultiple={lightboxState.items.length > 1}
         onPrev={() =>
