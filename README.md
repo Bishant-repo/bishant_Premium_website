@@ -12,11 +12,11 @@ npm install
 npm run dev
 ```
 
-## Production Build (Cloudflare Pages)
+## Production Build (Cloudflare Workers / Pages)
 
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
-- SPA routing (`public/_redirects`) and caching/security headers (`public/_headers`) are pre-configured.
+- SPA routing (`wrangler.jsonc` with `not_found_handling: "single-page-application"`) and caching/security headers (`public/_headers`) are pre-configured.
 
 ## Maintaining Content
 
