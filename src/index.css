@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Dark Cinematic Hero Tokens */
+    --bg-hero-deep: #101010;
+    --bg-hero: #151515;
+    --bg-hero-elevated: #1c1c1a;
+    --ink-on-dark: #f4f3ee;
+    --ink-on-dark-muted: #a6a59e;
+    --hairline-dark: rgba(244, 243, 238, 0.12);
+
+    /* Warm Light Editorial Tokens */
+    --bg-ivory: #f7f6f2;
+    --bg-stone: #e9e7e1;
+    --bg-paper: #fcfbf8;
+    --ink-primary: #222222;
+    --ink-secondary: #565650;
+    --ink-muted: #7a7972;
+    --accent-olive: #777b64;
+    --accent-olive-deep: #5c604c;
+    --hairline-light: rgba(34, 34, 34, 0.11);
+
+    /* Typography */
+    --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Editorial Serif Utility */
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle Architectural Film / Paper Grain (non-animated, zero performance drag) */
+.studio-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.paper-texture {
+  background-image: radial-gradient(rgba(34, 34, 34, 0.022) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Editorial hairline divider */
+.hairline-light {
+  border-color: var(--hairline-light);
+}
+
+.hairline-dark {
+  border-color: var(--hairline-dark);
+}
+
+/* Refined underline link animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.28);
+  transform-origin: left;
+  opacity: 0.45;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Portrait framing & soft architectural depth */
+.portrait-shadow {
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-olive);
+  outline-offset: 3px;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 123, 100, 0.38);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 123, 100, 0.65);
+}
