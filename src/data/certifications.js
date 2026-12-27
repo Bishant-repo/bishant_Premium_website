@@ -66,12 +66,14 @@ export const certifications = [
     title: 'Google Project Management Professional Certificate',
     shortTitle: 'Google Project Management',
     issuer: 'Google via Coursera',
-    date: 'Verified Credential',
+    date: 'Nov 19, 2026',
     category: 'Management',
     status: 'Completed',
-    image: null,
+    image: '/assets/certificates/google-project-management.webp',
+    verifyUrl: 'https://coursera.org/verify/professional-cert/7ZQYSH1IHWP8',
+    credentialId: '7ZQYSH1IHWP8',
     description:
-      'Professional certificate covering project initiation, planning, execution, Agile delivery, stakeholder communication, and risk management.',
+      'Seven-course professional certificate covering Foundations of Project Management, Project Initiation, Planning, Execution, Agile Project Management, Capstone Real-World Delivery, and AI-assisted workflows.',
   },
   {
     id: 'skill-lab-pm',

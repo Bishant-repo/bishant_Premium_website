@@ -34,7 +34,8 @@ export const siteConfig = {
     { label: 'Achievements', path: '/achievements' },
   ],
   portraits: {
-    heroCutout: '/assets/profile/hero-cutout.webp',
+    heroCutout: '/assets/profile/hero-bandhgala-cutout.webp',
+    dauraCutout: '/assets/profile/hero-cutout.webp',
     heroBackdrop: '/assets/profile/hero-backdrop.webp',
     editorial: '/assets/profile/editorial-portrait.webp',
     monochrome: '/assets/profile/editorial-monochrome.webp',

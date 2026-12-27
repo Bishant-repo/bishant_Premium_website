@@ -69,11 +69,20 @@ export default function ExperiencePage() {
                   </div>
 
                   <div className="lg:col-span-8 space-y-5">
-                    <div>
-                      <h2 className="font-display text-2xl font-normal text-[#151515]">
-                        {item.role}
-                      </h2>
-                      <p className="text-base text-[#565650] mt-1">{item.organization}</p>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h2 className="font-display text-2xl font-normal text-[#151515]">
+                          {item.role}
+                        </h2>
+                        <p className="text-base text-[#565650] mt-1">{item.organization}</p>
+                      </div>
+                      {item.logo && (
+                        <img
+                          src={item.logo}
+                          alt={`${item.organization} logo`}
+                          className="w-14 h-14 object-contain bg-[#F7F6F2] border border-[#222222]/10 p-1 shrink-0"
+                        />
+                      )}
                     </div>
 
                     <p className="text-[15px] text-[#3F3F3A] leading-relaxed">{item.summary}</p>

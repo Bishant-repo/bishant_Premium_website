@@ -15,6 +15,7 @@ export const experienceItems = [
       'Translating business objectives into structured, measurable digital deliverables.',
     ],
     tags: ['Entrepreneurship', 'Digital Strategy', 'Creative Technology', 'Business Development'],
+    logo: '/assets/branding/vayu-logo.webp',
     link: 'https://vayutechlabs.com',
     linkLabel: 'Visit vayutechlabs.com',
   },

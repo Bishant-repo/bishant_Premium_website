@@ -1,41 +1,111 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, Download } from 'lucide-react';
+import { Component, lazy, Suspense, useRef, useState, useEffect } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from 'framer-motion';
+import { ArrowDownRight, Download, Move } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+
+const Hero3DBackground = lazy(() => import('./Hero3DBackground'));
+
+class Hero3DErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
+function detectHeroWebGL() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 export default function HeroSection() {
   const sectionRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
   const prefersReduced = useReducedMotion();
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [hasWebGL] = useState(detectHeroWebGL);
+  const [isDragging, setIsDragging] = useState(false);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  // Smooth spring-driven pointer & touch gesture motion values (-0.5 to 0.5)
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springX = useSpring(rawX, { stiffness: 70, damping: 22, mass: 0.8 });
+  const springY = useSpring(rawY, { stiffness: 70, damping: 22, mass: 0.8 });
+
+  // Multi-plane optical depth transforms
+  const bgX = useTransform(springX, [-0.5, 0.5], [22, -22]);
+  const bgY = useTransform(springY, [-0.5, 0.5], [14, -14]);
+  const portraitX = useTransform(springX, [-0.5, 0.5], [-18, 18]);
+  const portraitTiltY = useTransform(springX, [-0.5, 0.5], [-5.5, 5.5]);
+  const portraitTiltX = useTransform(springY, [-0.5, 0.5], [4, -4]);
+  const haloX = useTransform(springX, [-0.5, 0.5], [-36, 36]);
+  const haloY = useTransform(springY, [-0.5, 0.5], [-26, 26]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 48]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.04]);
+  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 54]);
+  const scrollPortraitScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.05]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, prefersReduced ? 1 : 0.12]);
 
-  const handleMouseMove = (e) => {
-    if (!isDesktop || prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setPointer({ x: nx, y: ny });
+  useEffect(() => {
+    const unsubX = springX.on('change', (v) => {
+      pointerRef.current.x = v * 2;
+    });
+    const unsubY = springY.on('change', (v) => {
+      pointerRef.current.y = v * 2;
+    });
+    return () => {
+      unsubX();
+      unsubY();
+    };
+  }, [springX, springY]);
+
+  const updateGesture = (clientX, clientY, target) => {
+    if (prefersReduced) return;
+    const rect = target.getBoundingClientRect();
+    const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+    rawX.set(nx);
+    rawY.set(ny);
   };
 
-  const handleMouseLeave = () => {
-    setPointer({ x: 0, y: 0 });
+  const handlePointerMove = (e) => {
+    updateGesture(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handlePointerDown = (e) => {
+    setIsDragging(true);
+    updateGesture(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handlePointerUp = () => {
+    setIsDragging(false);
+  };
+
+  const handlePointerLeave = () => {
+    setIsDragging(false);
+    rawX.set(0);
+    rawY.set(0);
   };
 
   const scrollToNext = () => {
@@ -46,44 +116,73 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerLeave}
       aria-label="Introduction"
-      className="relative min-h-[100svh] w-full bg-[#101010] text-[#F4F3EE] overflow-hidden flex flex-col justify-between pt-[72px]"
+      className={`relative min-h-[100svh] w-full bg-[#101010] text-[#F4F3EE] overflow-hidden flex flex-col justify-between pt-[72px] select-none ${
+        isDragging ? 'cursor-grabbing' : ''
+      }`}
     >
-      {/* Art-Directed Dark Limewash Architectural Studio Backdrop */}
+      {/* Plane 1: Art-Directed Dark Limewash Architectural Studio Backdrop */}
       <motion.div
         aria-hidden="true"
-        animate={
-          isDesktop && !prefersReduced
-            ? { x: pointer.x * -18, y: pointer.y * -12 }
-            : { x: 0, y: 0 }
-        }
-        transition={{ type: 'spring', stiffness: 45, damping: 24 }}
-        className="absolute inset-[-24px] z-0 pointer-events-none"
+        style={prefersReduced ? undefined : { x: bgX, y: bgY }}
+        className="absolute inset-[-28px] z-0 pointer-events-none"
       >
         <img
           src={siteConfig.portraits.heroBackdrop}
           alt=""
-          className="w-full h-full object-cover opacity-85 select-none"
+          className="w-full h-full object-cover opacity-80 select-none"
         />
-        {/* Subtle studio volumetric skylight behind portrait */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 46% 58% at 50% 42%, rgba(233, 231, 225, 0.11) 0%, rgba(21, 21, 21, 0.35) 48%, rgba(16, 16, 16, 0.92) 100%)',
-          }}
-        />
-        {/* Bottom charcoal grounding vignette */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-56"
-          style={{
-            background:
-              'linear-gradient(to top, #101010 0%, rgba(16, 16, 16, 0.72) 55%, transparent 100%)',
+              'radial-gradient(ellipse 48% 58% at 50% 42%, rgba(233, 231, 225, 0.09) 0%, rgba(21, 21, 21, 0.42) 48%, rgba(16, 16, 16, 0.94) 100%)',
           }}
         />
       </motion.div>
+
+      {/* Plane 2: Interactive 3D Architectural Orbital Background */}
+      {hasWebGL && !prefersReduced && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-[2] pointer-events-none opacity-90"
+        >
+          <Hero3DErrorBoundary>
+            <Suspense fallback={null}>
+              <Hero3DBackground pointerRef={pointerRef} />
+            </Suspense>
+          </Hero3DErrorBoundary>
+        </div>
+      )}
+
+      {/* Plane 3: Dynamic Gesture-Tracked Studio Rim Spotlight */}
+      <motion.div
+        aria-hidden="true"
+        style={prefersReduced ? undefined : { x: haloX, y: haloY }}
+        className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full blur-3xl z-[3] pointer-events-none opacity-40"
+      >
+        <div
+          className="w-full h-full rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(233,231,225,0.28) 0%, rgba(119,123,100,0.16) 45%, transparent 72%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Grounding Bottom Charcoal Vignette */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-56 z-[4] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to top, #101010 0%, rgba(16, 16, 16, 0.72) 55%, transparent 100%)',
+        }}
+      />
 
       {/* Top Subtle Identity Strip */}
       <motion.div
@@ -134,35 +233,32 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Center Authentic Studio Portrait (Primary Visual Focal Point) */}
-          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center items-end relative">
+          {/* Center Authentic Studio Portrait with 3D Gesture Tilt & Depth */}
+          <div
+            className="lg:col-span-4 order-1 lg:order-2 flex justify-center items-end relative"
+            style={{ perspective: 1100 }}
+          >
             <motion.div
-              style={{ y: portraitY, scale: portraitScale }}
-              initial={prefersReduced ? false : { opacity: 0, y: 28, scale: 0.97 }}
+              style={{
+                y: scrollPortraitY,
+                scale: scrollPortraitScale,
+                x: prefersReduced ? 0 : portraitX,
+                rotateY: prefersReduced ? 0 : portraitTiltY,
+                rotateX: prefersReduced ? 0 : portraitTiltX,
+                transformStyle: 'preserve-3d',
+              }}
+              initial={prefersReduced ? false : { opacity: 0, y: 32, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={prefersReduced ? undefined : { scale: 1.015 }}
               transition={{ duration: 1.05, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex justify-center w-full"
+              className="relative flex justify-center w-full will-change-transform"
             >
-              {/* Soft optical depth halo behind shoulders */}
-              <div
-                aria-hidden="true"
-                className="absolute bottom-12 w-64 h-64 sm:w-80 sm:h-80 rounded-full blur-3xl opacity-35 pointer-events-none"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(233,231,225,0.28) 0%, rgba(119,123,100,0.12) 55%, transparent 75%)',
-                }}
-              />
-              <motion.img
+              <img
                 src={siteConfig.portraits.heroCutout}
                 alt="Portrait of Bishant Prasad Bidari"
                 fetchPriority="high"
-                animate={
-                  isDesktop && !prefersReduced
-                    ? { x: pointer.x * 14, y: pointer.y * 8 }
-                    : { x: 0, y: 0 }
-                }
-                transition={{ type: 'spring', stiffness: 55, damping: 24 }}
-                className="relative z-10 w-[260px] sm:w-[320px] lg:w-[385px] xl:w-[425px] max-h-[76vh] object-contain object-bottom portrait-shadow select-none"
+                draggable={false}
+                className="relative z-10 w-[265px] sm:w-[330px] lg:w-[395px] xl:w-[440px] max-h-[77vh] object-contain object-bottom portrait-shadow select-none"
               />
             </motion.div>
           </div>
@@ -183,35 +279,42 @@ export default function HeroSection() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">
-                <button
+                <motion.button
                   type="button"
                   id="hero-cta-explore"
                   onClick={scrollToNext}
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="inline-flex items-center gap-2.5 bg-[#F7F6F2] text-[#151515] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E9E7E1] transition-colors duration-300 cursor-pointer"
                 >
                   <span>Explore My Journey</span>
                   <ArrowDownRight className="w-4 h-4" />
-                </button>
+                </motion.button>
 
-                <a
+                <motion.a
                   href={siteConfig.cvPath}
                   download={siteConfig.cvFilename}
                   id="hero-cta-cv"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="inline-flex items-center gap-2.5 border border-white/25 text-[#F4F3EE] px-5 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-white/60 hover:bg-white/[0.06] transition-all duration-300"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download My CV</span>
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Scroll Indicator & Refined Transition Seam */}
+      {/* Bottom Scroll & Interactive Gesture Indicator */}
       <div className="relative z-20 w-full border-t border-white/[0.07] bg-[#101010]/85 backdrop-blur-xs">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#8E8D86]">
-          <span>Cloud · Infrastructure · Innovation</span>
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.22em] text-[#8E8D86]">
+          <span className="inline-flex items-center gap-2">
+            <Move className="w-3.5 h-3.5 text-[#777B64]" />
+            <span>Move or Drag to Shift 3D Depth</span>
+          </span>
           <button
             type="button"
             onClick={scrollToNext}
