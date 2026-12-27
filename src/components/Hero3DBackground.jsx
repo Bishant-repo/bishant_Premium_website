@@ -158,7 +158,7 @@ function EverestMassif() {
   }, []);
 
   return (
-    <group position={[0, -0.35, -3.4]} rotation={[0.08, 0, 0]}>
+    <group position={[0, -0.62, -3.4]} rotation={[0.08, 0, 0]}>
       <mesh geometry={geometry} receiveShadow castShadow>
         <meshStandardMaterial
           vertexColors

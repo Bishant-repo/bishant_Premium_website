@@ -176,7 +176,15 @@ export default function HeroSection() {
         />
       </motion.div>
 
-      {/* Grounding Bottom Charcoal Vignette */}
+      {/* Top Navbar Contrast Scrim & Grounding Bottom Charcoal Vignette */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-32 z-[4] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(16, 16, 16, 0.85) 0%, rgba(16, 16, 16, 0.38) 55%, transparent 100%)',
+        }}
+      />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-56 z-[4] pointer-events-none"
