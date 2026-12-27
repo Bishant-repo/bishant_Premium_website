@@ -81,8 +81,12 @@ export default function ProjectsPage() {
                     <span>{project.category}</span>
                     <span>·</span>
                     <span>{project.year}</span>
-                    <span>·</span>
-                    <span>{project.status}</span>
+                    {project.status !== project.year && (
+                      <>
+                        <span>·</span>
+                        <span>{project.status}</span>
+                      </>
+                    )}
                   </div>
 
                   <div>
